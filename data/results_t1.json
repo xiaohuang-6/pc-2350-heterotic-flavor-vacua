@@ -1,0 +1,580 @@
+{
+  "cabibbo_eq24": {
+    "printed_D_terms": {
+      "U1'": "-1/2",
+      "U2'": "-1/2",
+      "U3'": "1/2",
+      "U4'": "1/2",
+      "U5'": "-4",
+      "U7": "0",
+      "U8": "0",
+      "UA": "-18"
+    },
+    "printed_F15c_excess": "8*t/3",
+    "printed_Phi1p_sq_over_t": "4",
+    "printed_V2_V3b_sq_in_c0": "1",
+    "repaired_D_terms": {
+      "U1'": "0",
+      "U2'": "0",
+      "U3'": "0",
+      "U4'": "0",
+      "U5'": "0",
+      "U7": "0",
+      "U8": "0",
+      "UA": "-15"
+    },
+    "repaired_F15a_closure_t_min": "9/4",
+    "repaired_Phi1p_sq_over_t": "4/3",
+    "repaired_V2_V3b_sq_in_c0": "2"
+  },
+  "ckm_eq29": {
+    "D_terms_exact": {
+      "U1'": "0",
+      "U2'": "0",
+      "U3'": "0",
+      "U4'": "0",
+      "U5'": "0",
+      "U7": "0",
+      "U8": "0",
+      "UA": "-15"
+    },
+    "F_terms_exact": [
+      "0",
+      "0",
+      "0"
+    ],
+    "active_charged_fields_aligned": 18,
+    "arb_F_abs_bounds": [
+      "1.627e-80",
+      "3.220e-81",
+      "1.445e-80"
+    ],
+    "charge_matrix_rank": 7,
+    "charge_matrix_shape": [
+      8,
+      18
+    ],
+    "complex_moduli_aligned": 10,
+    "complex_moduli_full_su3h": 11,
+    "f_term_jacobian_rank": 3,
+    "neutral_unconstrained_fields": [
+      "xi1",
+      "xi2"
+    ],
+    "radial_d_flat_aligned_incl_xi": 13,
+    "su3h_D_terms_exact": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "unbroken_U1_formula": "U_H = 5 U_7 + U_8",
+    "unbroken_U1_vector_U1p_to_U8": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      1
+    ],
+    "vev_amp_Phi13_over_sqrt_c0": "0.1482386116968369661539",
+    "vev_sq_over_c0_80dps": {
+      "Phi13": "0.02197468599780560939779",
+      "Phi13b": "1.521974685997805609398",
+      "Phi1m": "0.9",
+      "Phi2m": "0.2928932188134524755992",
+      "Phi45": "6.0",
+      "V1": "1.0",
+      "V2b": "3.0",
+      "V3": "2.0"
+    }
+  },
+  "dsw_fi_coeff_in_c0": 15,
+  "dsw_ratio_symbolic_residual": "0",
+  "dsw_sqrt_c0_over_M_exact": "alpha_U = g^2 / (4 pi) = 1 / (4 pi Re(S))",
+  "operator_gauge_audit": {
+    "Eq16a_d1Q1h45Phi1pxi2": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "Eq16b_d2Q2h45Phi2mbxi1": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "Eq16c_u1Q1h2bPhi1pPhi1m": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "Eq16c_u1Q1h45bPhi45Phi13b": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "Eq16d_u2Q2h1bPhi1pbPhi1mb": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "Eq16d_u2Q2h45bPhi45Phi23b": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "Eq17a_d3Q2h45Phi45V3V2b": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "Eq17b_d2Q3h45Phi45V2V3b": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "Eq17c_d3Q1h45Phi45V3V1b": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "Eq17d_d1Q3h45Phi45V1V3b": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "Eq18a_d2Q1h45Phi45V1bV2": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "Eq18b_d1Q2h45Phi45V1V2b": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "Eq20a_d3Q1h45Phi45Phi1pPhi3mbT1T3b": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "Eq30_12_printed_Phi45b": {
+      "charge_sum": [
+        "0",
+        "0",
+        "1",
+        "1",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": false
+    },
+    "Eq30_12_repaired_Phi45": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "Eq30_21_repaired_Phi45": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "Eq30_23_repaired_Phi45": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "Eq30_32_repaired_Phi45": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "W3_h1h2bPhi12b": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "W3_h1h3bPhi13b": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "W3_h2h3bPhi23b": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "W3_h3bh45Phi45_repaired_bar": {
+      "charge_sum": [
+        "0",
+        "0",
+        "-1",
+        "-1",
+        "-2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": false
+    },
+    "W3_h3bh45Phi45b": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "W3_h3h45bPhi45": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "W3_u1Q1h1b": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "W3_u2Q2h2b": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "W3_u3Q3h3b": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "W3_xi1H19H20": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    },
+    "W3_xi2H13H14": {
+      "charge_sum": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "invariant": true
+    }
+  },
+  "rotation_RRT_diag": [
+    2,
+    6,
+    2,
+    6,
+    15,
+    15
+  ],
+  "table3_H22_check": {
+    "H21_QC_QL_QY": [
+      "3/4",
+      "1/2",
+      "1/2"
+    ],
+    "H22_printed_QC_QL_QY": [
+      "-1/4",
+      "-1/2",
+      "-1/3"
+    ],
+    "H22_repaired_QC_QL_QY": [
+      "-3/4",
+      "-1/2",
+      "-1/2"
+    ]
+  },
+  "theorem": "T1",
+  "trace_U1_to_U6": [
+    24,
+    24,
+    24,
+    -12,
+    -12,
+    -12
+  ],
+  "trace_rotated": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    180
+  ]
+}

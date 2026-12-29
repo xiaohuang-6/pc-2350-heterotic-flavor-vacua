@@ -1,0 +1,16 @@
+quantity,value
+t1_eq29_max_err,1.11022302462516e-16
+t1_eq24_printed_DA,-18
+t1_eq24_repaired_DA,-15
+t2_max_s_rel_err,2.32524566533909e-16
+t3_V_us_alpha_1_24,0.219905593328246
+t3_V_cb_alpha_1_24,0.00298813351248589
+t3_V_ub_alpha_1_24,0.00010949594420729
+t4_m1_mu_GeV,0.0217243414417282
+t4_m2_mu_GeV,0.00333258150626896
+t5_surv_Model1_hep92_Table1,0
+t5_surv_Symmetric_eq212,12
+t5_surv_OneComplex_eq410,8
+t5_surv_TwoComplex_eq416,4
+t5_surv_ThreeComplex_eq426,8
+t5_surv_ThreeComplex_all_kept_eq438,12

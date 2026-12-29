@@ -1,0 +1,25 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "LICENSE": "a23d833a92100f38168abaad4b3b3251b1d034d7a9595903dede197cab150204",
+    "README.md": "3ec84f2d431f48b74c34bc8a4d88a27b7f2ea881fdd420af70704edfa2058c77",
+    "data/audit_report.json": "e14310ebc519e2912705f309e6c905454fc09b0675d30022e4a3829c2ad79baa",
+    "data/cpp_inputs.json": "2fc6f0b65c6857b0b17ea0f3bff9982c1aba9aa490861fc3a051625459db713c",
+    "data/cpp_results.json": "03efe7a8a4a278fb7a858a40d7a829944db14dcb2c9450734a4413e96f077a5c",
+    "data/cpp_summary.csv": "516a26cd2feeeb390147adca3e46cf38bdc2c7fb40537ce20f558404c15487ab",
+    "data/results_t1.json": "7b7efef91054822a29c17b4af000b61e1184e767b22920f3b020bb4cc833d9c7",
+    "data/results_t2.json": "e8feb121d57a47faefdff71ce3bbc1e031a62087d204328d822a965a3da76f57",
+    "data/results_t3.json": "2929c83c631e8d9f0f69101fc8d6b384c742eb948b4123664e40a54d418fc172",
+    "data/results_t4.json": "f70532f48797085e7c7f6cef04f283bf1ea880e1e483bc039c13767b2ec4ab81",
+    "data/results_t5.json": "abfdf2a2c964792862a2c41d5d5ac07564e533fa4b881522006ea185a4d0b0f2",
+    "log.md": "80f0e28db4cff8605f23f99c3c21b1b0ddf026e08995c58f5bd34b3d10844cc0",
+    "proof.md": "f6d5bc6cd7d44e8dfa7c1c49a01bfc83ee52df5ba3b2ee7c254c8783767571e1",
+    "src/audit_literature.py": "a7eb8ff771cd243ba94c09502c58e6f0b13b3f15142bfa1e9e872da7e178a559",
+    "src/heterotic_check.cpp": "bdaaf30ccf4249d8236de793625dc1fff31576b8c993a84a37ba247afabd92e7",
+    "src/prove_theorems.py": "a24359173502a4bbb1a00838b587a1eb3e8b681f4424c56b4d230a4e80e85dfb",
+    "trace/events.jsonl": "34dadcf084728760418558f0242a30ffd982062eb085a2a9ff2f0cdadff0c061",
+    "verify.py": "34dea40a2901668cb9452ed37c77bd8d4861691d2136668baca5ce262871cc31",
+    "verify.sh": "db42d59ec83a5fce84c073b53cc3bdb82d50bb3e34f0c4d06f55e0a39355b9e1"
+  },
+  "problem": "PC-2350"
+}

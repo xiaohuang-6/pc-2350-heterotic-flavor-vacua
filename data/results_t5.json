@@ -1,0 +1,145 @@
+{
+  "models": [
+    {
+      "id": "Model1_hep92_Table1",
+      "n_projected_12": 12,
+      "n_surviving_12": 0,
+      "n_surviving_36_full": 0,
+      "projected": [
+        "h_11",
+        "h_12",
+        "h_21",
+        "h_22",
+        "h_33",
+        "h_34",
+        "h_43",
+        "h_44",
+        "h_55",
+        "h_56",
+        "h_65",
+        "h_66"
+      ],
+      "ref": "hep-th/9208023 Table 1 (eq. 2.13 of hep-th/0504016v2)",
+      "surviving": []
+    },
+    {
+      "id": "Symmetric_eq212",
+      "n_projected_12": 0,
+      "n_surviving_12": 12,
+      "n_surviving_36_full": 12,
+      "projected": [],
+      "ref": "hep-th/0504016v2 eq. (2.12)",
+      "surviving": [
+        "h_11",
+        "h_12",
+        "h_21",
+        "h_22",
+        "h_33",
+        "h_34",
+        "h_43",
+        "h_44",
+        "h_55",
+        "h_56",
+        "h_65",
+        "h_66"
+      ]
+    },
+    {
+      "id": "OneComplex_eq410",
+      "n_projected_12": 4,
+      "n_surviving_12": 8,
+      "n_surviving_36_full": 8,
+      "projected": [
+        "h_12",
+        "h_22",
+        "h_33",
+        "h_43"
+      ],
+      "ref": "hep-th/0504016v2 eq. (4.10)",
+      "surviving": [
+        "h_11",
+        "h_21",
+        "h_34",
+        "h_44",
+        "h_55",
+        "h_56",
+        "h_65",
+        "h_66"
+      ]
+    },
+    {
+      "id": "TwoComplex_eq416",
+      "n_projected_12": 8,
+      "n_surviving_12": 4,
+      "n_surviving_36_full": 4,
+      "projected": [
+        "h_11",
+        "h_21",
+        "h_33",
+        "h_43",
+        "h_55",
+        "h_56",
+        "h_65",
+        "h_66"
+      ],
+      "ref": "hep-th/0504016v2 eq. (4.16) (bar typo y1 wb5, yb1 w5 -> y1 w5, yb1 wb5)",
+      "surviving": [
+        "h_12",
+        "h_22",
+        "h_34",
+        "h_44"
+      ]
+    },
+    {
+      "id": "ThreeComplex_eq426",
+      "n_projected_12": 4,
+      "n_surviving_12": 8,
+      "n_surviving_36_full": 8,
+      "projected": [
+        "h_33",
+        "h_43",
+        "h_56",
+        "h_66"
+      ],
+      "ref": "hep-th/0504016v2 eq. (4.26)",
+      "surviving": [
+        "h_11",
+        "h_12",
+        "h_21",
+        "h_22",
+        "h_34",
+        "h_44",
+        "h_55",
+        "h_65"
+      ]
+    },
+    {
+      "id": "ThreeComplex_all_kept_eq438",
+      "n_projected_12": 0,
+      "n_surviving_12": 12,
+      "n_surviving_36_full": 12,
+      "projected": [],
+      "ref": "hep-th/0504016v2 eq. (4.38)",
+      "surviving": [
+        "h_11",
+        "h_12",
+        "h_21",
+        "h_22",
+        "h_33",
+        "h_34",
+        "h_43",
+        "h_44",
+        "h_55",
+        "h_56",
+        "h_65",
+        "h_66"
+      ]
+    }
+  ],
+  "tfold_web_counts_2306_16443v2": {
+    "NAHE_set": 85735,
+    "split_xi1_xi2": 11273,
+    "table_III_6D_model": 213
+  },
+  "theorem": "T5"
+}

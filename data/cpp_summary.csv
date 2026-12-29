@@ -1,5 +1,8 @@
 quantity,value
 t1_eq29_max_err,1.11022302462516e-16
+t1_combined_gauge_rank,11
+t1_moduli_full_su3h,10
+t2_su2h_b0,1
 t1_eq24_printed_DA,-18
 t1_eq24_repaired_DA,-15
 t2_max_s_rel_err,2.32524566533909e-16

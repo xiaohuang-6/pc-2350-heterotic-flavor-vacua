@@ -114,7 +114,7 @@
   "parameter_budget": {
     "SM_flavor_observables": 13,
     "faraggi_model1_unfixed_complex_moduli_aligned": 10,
-    "faraggi_model1_unfixed_complex_moduli_full": 11,
+    "faraggi_model1_unfixed_complex_moduli_full": 10,
     "faraggi_model1_unfixed_dilaton_real": 2,
     "line_bundle_free_params_range": [
       50,

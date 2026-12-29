@@ -1,4 +1,14 @@
 {
+  "available_condensate_summary_eq28": {
+    "automatic_with_W3_only": [
+      "SU(5)_H (Nf=3, b0=12, ADS regime)"
+    ],
+    "not_automatic_SU2_H_status": "10 doublets = 5 flavours, b0=1 (asymptotically free, Seiberg conformal window 3<Nf<6, no ADS condensate without further decoupling)",
+    "racetrack_12_11_and_15_14_status": "auxiliary_only (single SU(5)_H factor cannot condense with two different b0 simultaneously)",
+    "racetrack_12_6_status": "conditional_only (SU(5)_H available; pure SU(2)_H b0=6 requires decoupling all 5 remaining SU(2)_H flavours)",
+    "racetrack_15_9_status": "unavailable (SU(3)_H is broken to SU(2)_H by V1, V2b, V3)",
+    "racetrack_21_15_status": "different_model (SU(7)_H x SU(5)_H comparison from hep-ph/9301261)"
+  },
   "hidden_sectors": [
     {
       "Lambda_over_M": {
@@ -11,7 +21,9 @@
       "Nf": 4,
       "ads_superpotential_regime": true,
       "asymptotically_free": true,
+      "availability_on_eq28_vacuum": "above_xi1_threshold_only",
       "b0": 11,
+      "in_seiberg_conformal_window": false,
       "name": "SU(5)_H_full_massless"
     },
     {
@@ -25,7 +37,9 @@
       "Nf": 3,
       "ads_superpotential_regime": true,
       "asymptotically_free": true,
+      "availability_on_eq28_vacuum": "available_unbroken_ADS",
       "b0": 12,
+      "in_seiberg_conformal_window": false,
       "name": "SU(5)_H_after_xi1_mass"
     },
     {
@@ -39,7 +53,9 @@
       "Nf": 0,
       "ads_superpotential_regime": true,
       "asymptotically_free": true,
+      "availability_on_eq28_vacuum": "conditional_requires_decoupling_T1_T2_T3",
       "b0": 15,
+      "in_seiberg_conformal_window": false,
       "name": "SU(5)_H_pure_SYM"
     },
     {
@@ -53,7 +69,9 @@
       "Nf": 7,
       "ads_superpotential_regime": false,
       "asymptotically_free": true,
+      "availability_on_eq28_vacuum": "unavailable_broken_and_above_xi2",
       "b0": 2,
+      "in_seiberg_conformal_window": true,
       "name": "SU(3)_H_full_massless"
     },
     {
@@ -67,7 +85,9 @@
       "Nf": 6,
       "ads_superpotential_regime": false,
       "asymptotically_free": true,
+      "availability_on_eq28_vacuum": "above_V_breaking_scale_only",
       "b0": 3,
+      "in_seiberg_conformal_window": true,
       "name": "SU(3)_H_after_xi2_mass"
     },
     {
@@ -81,8 +101,26 @@
       "Nf": 0,
       "ads_superpotential_regime": true,
       "asymptotically_free": true,
+      "availability_on_eq28_vacuum": "unavailable_SU3_broken_to_SU2",
       "b0": 9,
+      "in_seiberg_conformal_window": false,
       "name": "SU(3)_H_pure_SYM"
+    },
+    {
+      "Lambda_over_M": {
+        "0.06": "3.3173264025608e-46",
+        "0.10": "5.1579000625428e-28",
+        "1/17": "4.0851120136868e-47",
+        "1/24": "3.2354524054389e-66"
+      },
+      "Nc": 2,
+      "Nf": 5,
+      "ads_superpotential_regime": false,
+      "asymptotically_free": true,
+      "availability_on_eq28_vacuum": "available_unbroken_but_Nf5_conformal_window_no_ADS",
+      "b0": 1,
+      "in_seiberg_conformal_window": true,
+      "name": "SU(2)_H_after_xi2_and_superHiggs_5pairs"
     },
     {
       "Lambda_over_M": {
@@ -95,8 +133,10 @@
       "Nf": 6,
       "ads_superpotential_regime": false,
       "asymptotically_free": false,
+      "availability_on_eq28_vacuum": "unavailable_xi2_decouples_H13_H14",
       "b0": 0,
-      "name": "SU(2)_H_unbroken_6pairs"
+      "in_seiberg_conformal_window": false,
+      "name": "SU(2)_H_pre_xi2_mass_6pairs"
     },
     {
       "Lambda_over_M": {
@@ -109,7 +149,9 @@
       "Nf": 0,
       "ads_superpotential_regime": true,
       "asymptotically_free": true,
+      "availability_on_eq28_vacuum": "conditional_requires_decoupling_all_5_SU2_flavours",
       "b0": 6,
+      "in_seiberg_conformal_window": false,
       "name": "SU(2)_H_pure_SYM"
     },
     {
@@ -123,7 +165,9 @@
       "Nf": 8,
       "ads_superpotential_regime": false,
       "asymptotically_free": true,
+      "availability_on_eq28_vacuum": "different_model_hep-ph_9301261",
       "b0": 13,
+      "in_seiberg_conformal_window": false,
       "name": "SU(7)_H_full_Nf8"
     },
     {
@@ -137,7 +181,9 @@
       "Nf": 0,
       "ads_superpotential_regime": true,
       "asymptotically_free": true,
+      "availability_on_eq28_vacuum": "different_model_hep-ph_9301261",
       "b0": 21,
+      "in_seiberg_conformal_window": false,
       "name": "SU(7)_H_pure_SYM"
     }
   ],
@@ -149,6 +195,7 @@
       "a1": "19.7392088021787172",
       "a2": "39.4784176043574345",
       "alpha_U_at_r_eq_1": "4.623617665978249",
+      "availability_on_eq28_vacuum": "conditional_SU5_available_SU2_requires_decoupling_all_5_flavours",
       "b1": 12,
       "b2": 6,
       "c2_over_c1_required": "1.1866916858447e+16",
@@ -168,6 +215,7 @@
       "a1": "15.7913670417429738",
       "a2": "26.318945069571623",
       "alpha_U_at_r_eq_1": "3.315792068876897",
+      "availability_on_eq28_vacuum": "unavailable_SU3_broken_to_SU2_on_eq28_vacuum",
       "b1": 15,
       "b2": 9,
       "c2_over_c1_required": "325838376.03278",
@@ -187,6 +235,7 @@
       "a1": "19.7392088021787172",
       "a2": "21.5336823296495097",
       "alpha_U_at_r_eq_1": "3.283357245891266",
+      "availability_on_eq28_vacuum": "auxiliary_single_group_comparison_not_two_simultaneous_condensates",
       "b1": 12,
       "b2": 11,
       "c2_over_c1_required": "28.255043704551",
@@ -206,6 +255,7 @@
       "a1": "15.7913670417429738",
       "a2": "16.9193218304389005",
       "alpha_U_at_r_eq_1": "2.602517960070545",
+      "availability_on_eq28_vacuum": "auxiliary_single_group_comparison_not_two_simultaneous_condensates",
       "b1": 15,
       "b2": 14,
       "c2_over_c1_required": "8.0552971049679",
@@ -225,6 +275,7 @@
       "a1": "11.279547886959267",
       "a2": "15.7913670417429738",
       "alpha_U_at_r_eq_1": "2.144219748299674",
+      "availability_on_eq28_vacuum": "different_model_SU7_comparison_hep-ph_9301261",
       "b1": 21,
       "b2": 15,
       "c2_over_c1_required": "3971.780401122",
@@ -256,10 +307,17 @@
   },
   "theorem": "T2",
   "xi_threshold_coupling": {
+    "Lambda2_over_M_matched_alpha_1_24_mu_sqrt_6c0": "3.1060343092214e-64",
+    "Lambda2_over_M_matched_alpha_1_24_mu_sqrt_c0": "1.8636205855328e-63",
+    "Lambda2_over_M_nomatch_alpha_1_24": "3.2354524054389e-66",
     "Lambda5_high_over_M_alpha_1_24": "1.1126478387874e-6",
     "Lambda5_low_over_M_xi1_M1": "3.487342356209e-6",
     "Lambda5_low_over_M_xi1_M12": "2.8350636529181e-6",
-    "SU3_H_to_SU2_H_6pairs_b0": 0,
+    "SU2_H_after_xi2_and_superHiggs_eaten_doublets": 2,
+    "SU2_H_b0": 1,
+    "SU2_H_remaining_doublets": 10,
+    "SU2_H_remaining_flavours": 5,
+    "SU2_H_seiberg_conformal_window": "3 < Nf < 6 (Nf=5, magnetic dual SU(3), no ADS condensate)",
     "SU5_H_Nf3_ADS_dlnW_dlnxi1": "1/2",
     "SU5_H_pure_dlnW_dlnxi1": "1/5",
     "ratio_m12_to_m1": "0.8129582253002701"

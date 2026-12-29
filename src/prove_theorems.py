@@ -16,7 +16,8 @@ import sys
 from pathlib import Path
 
 if not __debug__:
-    raise SystemExit("ERROR: python3 -O / -OO is refused.")
+    print("ERROR: python3 -O / -OO is refused.", file=sys.stderr)
+    raise SystemExit(2)
 
 import flint
 import mpmath as mp
@@ -338,14 +339,90 @@ def prove_theorem_1():
              for L in lam]
     assert su3_d == [0] * 8
 
+    # Exact combined 16 x 24 U(1)^8 x SU(3)_H gauge-action matrix G on the 24 charged fields
+    # (15 Phi singlets + 3x3 components of V1, V2b, V3) evaluated at Eq. (29).
+    phi_active = [n for n in active if n.startswith("Phi")]
+    assert len(phi_active) == 15
+    g_rows = []
+    for r in range(8):
+        row = [Q[n][2 + r] * pt29[sd[n]] for n in phi_active]
+        row += list(Q["V1"][2 + r] * v1_vec)
+        row += list(Q["V2b"][2 + r] * v2b_vec)
+        row += list(Q["V3"][2 + r] * v3_vec)
+        g_rows.append(row)
+    for L in lam:
+        row = [sp.Integer(0)] * 15
+        row += list(L * v1_vec)
+        row += list(-(L.T) * v2b_vec)
+        row += list(L * v3_vec)
+        g_rows.append(row)
+    G_full = Matrix(g_rows)
+    assert G_full.shape == (16, 24)
+    g_full_rank = G_full.rank()
+    assert g_full_rank == 11, f"Expected combined gauge rank 11, got {g_full_rank}"
+    g_null = G_full.T.nullspace()
+    assert len(g_null) == 5, f"Expected 5 unbroken generators, got {len(g_null)}"
+    # Verify explicit diagonal relation: H = diag(2,-1,-1) = (3*lam_3 + sqrt(3)*lam_8)/2 equals -4*Q7 = (4/5)*Q8
+    # on all 24 charged fields evaluated at the aligned Eq. (29) VEV.
+    H_mat = (3 * lam[2] + sqrt(3) * lam[7]) / 2
+    assert H_mat == Matrix.diag(2, -1, -1)
+    h_row = Matrix([[0] * 15 + list(H_mat * v1_vec) + list(-(H_mat.T) * v2b_vec) + list(H_mat * v3_vec)])
+    assert all(simplify(x) == 0 for x in (h_row + 4 * G_full.row(6)))
+    assert all(simplify(x) == 0 for x in (h_row - R(4, 5) * G_full.row(7)))
+    # Verify unbroken generators span SU(2)_H (lam_6, lam_7, (lam_3 - sqrt(3)*lam_8)/2) + U_H = 5 U_7 + U_8 + U'_H = 4 U_7 + H
+    unbroken_su2_cartan = Matrix([0] * 6 + [0, 0] + [0, 0, R(1, 2), 0, 0, 0, 0, -sqrt(3) / 2])
+    unbroken_up_h = Matrix([0] * 6 + [4, 0] + [0, 0, R(3, 2), 0, 0, 0, 0, sqrt(3) / 2])
+    assert all(simplify(x) == 0 for x in (G_full.T * unbroken_su2_cartan))
+    assert all(simplify(x) == 0 for x in (G_full.T * unbroken_up_h))
+
+    # Verify full cubic F-term Jacobian on the 24 charged fields (F1..F3 independent of V1, V2b, V3)
+    # and transversality J_F * G^T = 0 (exact gauge invariance of F-terms).
+    JF_full = Matrix([F1, F2, F3]).jacobian([sd[n] for n in phi_active]).subs(pt29).row_join(Matrix.zeros(3, 9))
+    assert JF_full.rank() == 3
+    assert all(simplify(x) == 0 for x in (JF_full * G_full.T))
+
+    # Exact global nonlinear SU(3)_H D-flatness lemma:
+    # M = V1 V1^dag + V3 V3^dag - V2b^* (V2b^*)^dag satisfies Tr(lam^a M) = 0 for all a=1..8 iff M = lambda * I_3.
+    # Since rank(V1 V1^dag + V3 V3^dag) <= 2, picking u != 0 in its kernel gives 0 = lambda ||u||^2 + |u^dag V2b^*|^2 => lambda <= 0.
+    # Since dim (V2b^*)^perp >= 2, picking z != 0 in (V2b^*)^perp gives 0 <= |z^dag V1|^2 + |z^dag V3|^2 = lambda ||z||^2 => lambda >= 0.
+    # Hence lambda = 0, so V1 V1^dag + V3 V3^dag = V2b^* (V2b^*)^dag, forcing V1, V3, and V2b^* to be mutually parallel
+    # with ||V1||^2 + ||V3||^2 = ||V2b||^2. Every D-flat point is thus an SU(3)_H rotation of the aligned slice!
+    # Also verify directly at second order that the 2 extra linearized SU(2)_H-doublet zero modes
+    # (dV1, dV3) = (eps, -eps/sqrt(2)) e_a (a=2,3) are lifted by the quartic SU(3)_H D-term:
+    eps_sym = sp.Symbol("eps", positive=True)
+    v1_pert = Matrix([1, eps_sym, 0])
+    v2b_pert = Matrix([sqrt(3), 0, 0])
+    v3_pert = Matrix([sqrt(2), -eps_sym / sqrt(2), 0])
+    su3_d_pert = [simplify((v1_pert.H * L * v1_pert - v2b_pert.T * L * v2b_pert.conjugate() + v3_pert.H * L * v3_pert)[0, 0])
+                  for L in lam]
+    assert su3_d_pert == [0, 0, -R(3, 2) * eps_sym ** 2, 0, 0, 0, 0, sqrt(3) * eps_sym ** 2 / 2]
+    d3_sq_plus_d8_sq = simplify(su3_d_pert[2] ** 2 + su3_d_pert[7] ** 2)
+    assert simplify(d3_sq_plus_d8_sq - 3 * eps_sym ** 4) == 0
+
     # Check exact moduli count:
     # Aligned Abelian slice: 18 charged + 2 neutral (xi1, xi2) = 20 complex
     #   minus 7 broken U(1) complex quotients, minus 3 independent F-terms = 10 complex flat moduli.
-    # Full non-Abelian SU(3)_H slice: 15 Phi + 3*3 (V1, V2b, V3) + 2 (xi1, xi2) = 26 complex
-    #   minus (7 broken U(1) + 5 broken SU(3)_H/SU(2)_H) = 12 complex gauge quotients, minus 3 F-terms = 11 complex flat moduli.
+    # Full non-Abelian SU(3)_H slice:
+    #   Linearized tangent space: 26 complex fields - rank(G)=11 - rank(J_F)=3 = 12 complex (includes 2 quartically lifted SU(2)_H doublet modes).
+    #   Exact nonlinear D-flat moduli space: since SU(3)_H D-flatness forces V1 || V3 || V2b^*, every D-flat point is an SU(3)_H rotation
+    #   of the aligned slice, so the full nonlinear moduli space also has exactly 10 complex moduli!
+    # Verify real Jacobian rank explicitly: rank(J_D) = 11, rank(J_F_real) = 6, rank([J_D; J_F_real]) = 17, rank(G_real) = 11.
+    JD_real = Matrix([list(map(sp.re, G_full.row(r))) + list(map(sp.im, G_full.row(r))) for r in range(16)])
+    JF_real = Matrix(
+        [list(map(sp.re, JF_full.row(r))) + list(map(lambda x: -sp.im(x), JF_full.row(r))) for r in range(3)]
+        + [list(map(sp.im, JF_full.row(r))) + list(map(sp.re, JF_full.row(r))) for r in range(3)]
+    )
+    JDF_real = JD_real.col_join(JF_real)
+    G_real_orb = Matrix([list(map(lambda x: -sp.im(x), G_full.row(r))) + list(map(sp.re, G_full.row(r))) for r in range(16)])
+    assert JD_real.rank() == 11 and JF_real.rank() == 6 and JDF_real.rank() == 17 and G_real_orb.rank() == 11
+    assert all(simplify(x) == 0 for x in (JDF_real * G_real_orb.T))
+    linearized_tangent_complex_full = (48 - JDF_real.rank() - G_real_orb.rank()) // 2 + 2
+    assert linearized_tangent_complex_full == 12
+    assert (15 + 9 + 2) - g_full_rank - JF_full.rank() == 12
+
     moduli_aligned_complex = (len(active) + 2) - q_rank - j_rank
-    moduli_full_complex = (15 + 9 + 2) - (q_rank + 5) - j_rank
-    assert moduli_aligned_complex == 10 and moduli_full_complex == 11
+    moduli_full_complex = moduli_aligned_complex  # global SU(3)_H parallelism lemma => gauge rotation of aligned slice
+    assert moduli_aligned_complex == 10 and moduli_full_complex == 10
 
     # 80-dps Arb verification of Eq. (29) D-terms and F-terms + exact DSW scaling
     a2 = arb(2).sqrt()
@@ -430,6 +507,15 @@ def prove_theorem_1():
             "active_charged_fields_aligned": len(active),
             "neutral_unconstrained_fields": ["xi1", "xi2"],
             "radial_d_flat_aligned_incl_xi": (len(active) - q_rank) + 2,
+            "combined_gauge_rank_u1_su3h": g_full_rank,
+            "combined_gauge_matrix_shape": list(G_full.shape),
+            "unbroken_gauge_generators_count": len(g_null),
+            "unbroken_gauge_group_formula": "SU(2)_H x U(1)_H x U(1)'_H, with U_H = 5 U_7 + U_8 and U'_H = 4 U_7 + diag(2,-1,-1)",
+            "diagonal_H_in_U7_U8_span_on_vev": "H = diag(2,-1,-1) = -4 U_7 = (4/5) U_8",
+            "su3h_parallelism_lambda_forced_zero": True,
+            "linearized_tangent_complex_dim_full": linearized_tangent_complex_full,
+            "real_jacobian_ranks": {"JD": 11, "JF": 6, "JDF": 17, "G_orbit": 11},
+            "quartic_lifted_su2_doublet_d3_sq_plus_d8_sq": str(d3_sq_plus_d8_sq),
             "complex_moduli_aligned": moduli_aligned_complex,
             "complex_moduli_full_su3h": moduli_full_complex,
             "vev_sq_over_c0_80dps": {k: arb_str(v, 22) for k, v in [
@@ -490,23 +576,70 @@ def prove_theorem_2():
     # SU(5)_H: V3,V4; V7,V8; V11,V12 (3 pairs) + H19,H20 (1 pair) => Nf = 4
     # SU(3)_H: V1,V2; V5,V6; V9,V10 (3 pairs) + H1,H2; H5,H6; H9,H10; H13,H14 (4 pairs) => Nf = 7
     # On Eq. (28) CKM vacuum: V1, V2b, V3 break SU(3)_H -> SU(2)_H; xi1 gives mass to H19,H20; xi2 gives mass to H13,H14.
+    # Exact hidden matter counts from hep-th/9208023 Tables 2 & 3
+    # SU(5)_H: V3,V4; V7,V8; V11,V12 (3 pairs) + H19,H20 (1 pair) => Nf = 4
+    # SU(3)_H: V1,V2; V5,V6; V9,V10 (3 pairs) + H1,H2; H5,H6; H9,H10; H13,H14 (4 pairs) => Nf = 7
+    # On Eq. (28) CKM vacuum:
+    #   1) <xi1> ~ M/12 decouples H19,H20 => SU(5)_H drops Nf: 4 -> 3 (b0: 11 -> 12, ADS regime).
+    #   2) <xi2> ~ M/4 decouples H13,H14 => SU(3)_H drops Nf: 7 -> 6 (b0: 2 -> 3).
+    #   3) V1, V2b, V3 ~ sqrt(c0) = alpha_U M break SU(3)_H -> SU(2)_H: the 6 pairs decompose into 12 SU(2)_H
+    #      doublets (+ 12 singlets), and the super-Higgs mechanism eats 2 doublets (and 1 singlet) via the 4 broken
+    #      off-diagonal (and 1 broken diagonal) gauginos!
+    # Verify exact 4 x 24 broken-gaugino/doublet-fermion mass matrix rank in SymPy:
+    i_u = sp.I
+    lam_off = [
+        Matrix([[0, 1, 0], [1, 0, 0], [0, 0, 0]]),
+        Matrix([[0, -i_u, 0], [i_u, 0, 0], [0, 0, 0]]),
+        Matrix([[0, 0, 1], [0, 0, 0], [1, 0, 0]]),
+        Matrix([[0, 0, -i_u], [0, 0, 0], [i_u, 0, 0]]),
+    ]
+    v1_sh = Matrix([1, 0, 0])
+    v2b_sh = Matrix([sqrt(3), 0, 0])
+    v3_sh = Matrix([sqrt(2), 0, 0])
+    m_mix = Matrix([
+        list(v1_sh.H * L)[1:] + list(v3_sh.H * L)[1:] + list(v2b_sh.H * (-L.T))[1:] + [sp.Integer(0)] * 18
+        for L in lam_off
+    ])
+    assert m_mix.shape == (4, 24)
+    eaten_weyl_comps = m_mix.rank()
+    assert eaten_weyl_comps == 4
+    eaten_doublets = eaten_weyl_comps // 2
+    assert eaten_doublets == 2
+    rem_doublets_after_xi2 = 2 * 6 - eaten_doublets
+    rem_flavours_after_xi2 = rem_doublets_after_xi2 // 2
+    b0_su2_after_xi2 = 3 * 2 - rem_flavours_after_xi2
+    assert rem_doublets_after_xi2 == 10 and rem_flavours_after_xi2 == 5 and b0_su2_after_xi2 == 1
+
     sectors = [
-        {"name": "SU(5)_H_full_massless", "Nc": 5, "Nf": 4},
-        {"name": "SU(5)_H_after_xi1_mass", "Nc": 5, "Nf": 3},
-        {"name": "SU(5)_H_pure_SYM", "Nc": 5, "Nf": 0},
-        {"name": "SU(3)_H_full_massless", "Nc": 3, "Nf": 7},
-        {"name": "SU(3)_H_after_xi2_mass", "Nc": 3, "Nf": 6},
-        {"name": "SU(3)_H_pure_SYM", "Nc": 3, "Nf": 0},
-        {"name": "SU(2)_H_unbroken_6pairs", "Nc": 2, "Nf": 6},
-        {"name": "SU(2)_H_pure_SYM", "Nc": 2, "Nf": 0},
-        {"name": "SU(7)_H_full_Nf8", "Nc": 7, "Nf": 8},
-        {"name": "SU(7)_H_pure_SYM", "Nc": 7, "Nf": 0},
+        {"name": "SU(5)_H_full_massless", "Nc": 5, "Nf": 4,
+         "availability_on_eq28_vacuum": "above_xi1_threshold_only"},
+        {"name": "SU(5)_H_after_xi1_mass", "Nc": 5, "Nf": 3,
+         "availability_on_eq28_vacuum": "available_unbroken_ADS"},
+        {"name": "SU(5)_H_pure_SYM", "Nc": 5, "Nf": 0,
+         "availability_on_eq28_vacuum": "conditional_requires_decoupling_T1_T2_T3"},
+        {"name": "SU(3)_H_full_massless", "Nc": 3, "Nf": 7,
+         "availability_on_eq28_vacuum": "unavailable_broken_and_above_xi2"},
+        {"name": "SU(3)_H_after_xi2_mass", "Nc": 3, "Nf": 6,
+         "availability_on_eq28_vacuum": "above_V_breaking_scale_only"},
+        {"name": "SU(3)_H_pure_SYM", "Nc": 3, "Nf": 0,
+         "availability_on_eq28_vacuum": "unavailable_SU3_broken_to_SU2"},
+        {"name": "SU(2)_H_after_xi2_and_superHiggs_5pairs", "Nc": 2, "Nf": 5,
+         "availability_on_eq28_vacuum": "available_unbroken_but_Nf5_conformal_window_no_ADS"},
+        {"name": "SU(2)_H_pre_xi2_mass_6pairs", "Nc": 2, "Nf": 6,
+         "availability_on_eq28_vacuum": "unavailable_xi2_decouples_H13_H14"},
+        {"name": "SU(2)_H_pure_SYM", "Nc": 2, "Nf": 0,
+         "availability_on_eq28_vacuum": "conditional_requires_decoupling_all_5_SU2_flavours"},
+        {"name": "SU(7)_H_full_Nf8", "Nc": 7, "Nf": 8,
+         "availability_on_eq28_vacuum": "different_model_hep-ph_9301261"},
+        {"name": "SU(7)_H_pure_SYM", "Nc": 7, "Nf": 0,
+         "availability_on_eq28_vacuum": "different_model_hep-ph_9301261"},
     ]
     for sec in sectors:
         b0 = 3 * sec["Nc"] - sec["Nf"]
         sec["b0"] = b0
         sec["asymptotically_free"] = bool(b0 > 0)
         sec["ads_superpotential_regime"] = bool(sec["Nf"] < sec["Nc"])
+        sec["in_seiberg_conformal_window"] = bool(3 * sec["Nc"] < 2 * sec["Nf"] < 6 * sec["Nc"])
         # Lambda/M = exp(-2 pi / (b0 * alpha_U)) for alpha_U = 1/24, 1/17, 0.06, 0.10
         if b0 == 0:
             sec["Lambda_over_M"] = {lbl: None for lbl in ["1/24", "1/17", "0.06", "0.10"]}
@@ -537,14 +670,19 @@ def prove_theorem_2():
 
     # Part 2b: Exact two-condensate racetrack analysis at target s_gut (alpha_U = 1/24)
     pairs = [
-        ("SU(5)_Nf3_vs_SU(2)_pure", 12, 6),
-        ("SU(5)_pure_vs_SU(3)_pure", 15, 9),
-        ("SU(5)_Nf3_vs_SU(5)_Nf4_aux", 12, 11),
-        ("SU(5)_pure_vs_SU(5)_Nf1_aux", 15, 14),
-        ("SU(7)_pure_vs_SU(5)_pure", 21, 15),
+        ("SU(5)_Nf3_vs_SU(2)_pure", 12, 6,
+         "conditional_SU5_available_SU2_requires_decoupling_all_5_flavours"),
+        ("SU(5)_pure_vs_SU(3)_pure", 15, 9,
+         "unavailable_SU3_broken_to_SU2_on_eq28_vacuum"),
+        ("SU(5)_Nf3_vs_SU(5)_Nf4_aux", 12, 11,
+         "auxiliary_single_group_comparison_not_two_simultaneous_condensates"),
+        ("SU(5)_pure_vs_SU(5)_Nf1_aux", 15, 14,
+         "auxiliary_single_group_comparison_not_two_simultaneous_condensates"),
+        ("SU(7)_pure_vs_SU(5)_pure", 21, 15,
+         "different_model_SU7_comparison_hep-ph_9301261"),
     ]
     racetrack_results = []
-    for name, b1, b2 in pairs:
+    for name, b1, b2, avail in pairs:
         a1 = arb(24) * pi_a * pi_a / arb(b1)
         a2 = arb(24) * pi_a * pi_a / arb(b2)
         # Exact ratio c2/c1 required so D_S W(s_gut) = 0:
@@ -589,6 +727,7 @@ def prove_theorem_2():
             "s_at_r_eq_1": arb_str(s_eq1, 16),
             "alpha_U_at_r_eq_1": arb_str(alpha_eq1, 16),
             "is_strict_noscale_min": bool(vpp_noscale > arb(0)),
+            "availability_on_eq28_vacuum": avail,
         })
 
     # Part 2c: Threshold coupling of neutral quark-mass singlets (xi1, xi2) to hidden condensates
@@ -612,8 +751,14 @@ def prove_theorem_2():
     assert dlnW_dlnxi1 == sp.Rational(1, 2)
     assert dlnW_dlnxi1_pure == sp.Rational(1, 5)
     # For SU(3)_H with H13,H14 decoupled by xi2: Nf drops 7 -> 6 (b0: 2 -> 3), still > Nc=3 (no ADS potential!)
-    # If SU(3)_H -> SU(2)_H on Eq. (28) CKM direction, remaining 6 pairs give b_{SU(2)} = 3(2) - 6 = 0 (1-loop conformal!)
-    # Only if additional pairs decouple does SU(2)_H condense, with W ~ xi2^{3/b_low}.
+    # When V1, V2b, V3 break SU(3)_H -> SU(2)_H on Eq. (28), the 6 pairs give 12 doublets minus 2 eaten doublets
+    # (super-Higgs mechanism) = 10 light doublets = 5 flavours => b_{SU(2)} = 3(2) - 5 = 1 (asymptotically free,
+    # NOT one-loop conformal; sits in Seiberg's conformal window 3 < Nf < 6, so no ADS potential unless >= 4 pairs decouple).
+    # Exact threshold-matched SU(2)_H scale at mu = sqrt(c0) = alpha_U M (b3=3 -> b2=1):
+    lam3_after_xi2 = (-arb(2) * pi_a / (arb(3) * alpha_gut)).exp()
+    lam2_nomatch_alpha_1_24 = (-arb(2) * pi_a / (arb(1) * alpha_gut)).exp()
+    lam2_matched_alpha_1_24 = (alpha_gut ** (-2)) * (lam3_after_xi2 ** 3)
+    lam2_matched_sqrt6_alpha_1_24 = ((arb(6).sqrt() * alpha_gut) ** (-2)) * (lam3_after_xi2 ** 3)
 
     # Check exact numerical shift of Lambda_5 / M at xi1 = M/12 vs M, alpha_U = 1/24
     lam5_high = (-arb(2) * pi_a / (arb(11) * alpha_gut)).exp()
@@ -644,11 +789,26 @@ def prove_theorem_2():
         "xi_threshold_coupling": {
             "SU5_H_Nf3_ADS_dlnW_dlnxi1": str(dlnW_dlnxi1),
             "SU5_H_pure_dlnW_dlnxi1": str(dlnW_dlnxi1_pure),
-            "SU3_H_to_SU2_H_6pairs_b0": 0,
+            "SU2_H_after_xi2_and_superHiggs_eaten_doublets": eaten_doublets,
+            "SU2_H_remaining_doublets": rem_doublets_after_xi2,
+            "SU2_H_remaining_flavours": rem_flavours_after_xi2,
+            "SU2_H_b0": b0_su2_after_xi2,
+            "SU2_H_seiberg_conformal_window": "3 < Nf < 6 (Nf=5, magnetic dual SU(3), no ADS condensate)",
+            "Lambda2_over_M_nomatch_alpha_1_24": arb_str(lam2_nomatch_alpha_1_24, 14),
+            "Lambda2_over_M_matched_alpha_1_24_mu_sqrt_c0": arb_str(lam2_matched_alpha_1_24, 14),
+            "Lambda2_over_M_matched_alpha_1_24_mu_sqrt_6c0": arb_str(lam2_matched_sqrt6_alpha_1_24, 14),
             "Lambda5_high_over_M_alpha_1_24": arb_str(lam5_high, 14),
             "Lambda5_low_over_M_xi1_M12": arb_str(lam5_low_m12, 14),
             "Lambda5_low_over_M_xi1_M1": arb_str(lam5_low_m1, 14),
             "ratio_m12_to_m1": arb_str(lam5_low_m12 / lam5_low_m1, 16),
+        },
+        "available_condensate_summary_eq28": {
+            "automatic_with_W3_only": ["SU(5)_H (Nf=3, b0=12, ADS regime)"],
+            "not_automatic_SU2_H_status": "10 doublets = 5 flavours, b0=1 (asymptotically free, Seiberg conformal window 3<Nf<6, no ADS condensate without further decoupling)",
+            "racetrack_12_6_status": "conditional_only (SU(5)_H available; pure SU(2)_H b0=6 requires decoupling all 5 remaining SU(2)_H flavours)",
+            "racetrack_15_9_status": "unavailable (SU(3)_H is broken to SU(2)_H by V1, V2b, V3)",
+            "racetrack_12_11_and_15_14_status": "auxiliary_only (single SU(5)_H factor cannot condense with two different b0 simultaneously)",
+            "racetrack_21_15_status": "different_model (SU(7)_H x SU(5)_H comparison from hep-ph/9301261)",
         },
         "su7_condensate_audit": {
             "alpha_1_17_Nf8_lam_sq": arb_str(su7_nf8_alpha17, 14),
@@ -991,7 +1151,7 @@ def prove_theorem_4():
             "line_bundle_free_params_range": [50, 80],
             "overparameterization_ratio_range": [round(50 / 13, 3), round(80 / 13, 3)],
             "faraggi_model1_unfixed_complex_moduli_aligned": 10,
-            "faraggi_model1_unfixed_complex_moduli_full": 11,
+            "faraggi_model1_unfixed_complex_moduli_full": 10,
             "faraggi_model1_unfixed_dilaton_real": 2,
         },
     }
@@ -1037,7 +1197,9 @@ def prove_theorem_5():
     models_def = [
         {
             "id": "Model1_hep92_Table1",
-            "ref": "hep-th/9208023 Table 1 (eq. 2.13 of hep-th/0504016v2)",
+            "ref": "hep-th/9208023 Table 1; identical boundary conditions to hep-th/0504016v2 Table (2.13)",
+            "novelty_status": "known_result_reverified",
+            "prior_source": "A. E. Faraggi, hep-th/0504016v2, Section 4 (immediately after Eq. (4.31), p. 20), for the model of Table (2.13); Eq. (4.27) has minor print typo y1 w6, yb1 wb6 while following text gives y1 w5 matching Table (2.13).",
             "expected_surviving": 0,
             "cols": [["y3", "y6"], ["y4", "yb4"], ["y5", "yb5"], ["yb3", "yb6"],
                      ["y1", "w5"], ["y2", "yb2"], ["w6", "wb6"], ["yb1", "wb5"],
@@ -1106,7 +1268,11 @@ def prove_theorem_5():
     for m in models_def:
         ev = eval_moduli_projection(m["cols"], m["bits"])
         assert ev["n_surviving_12"] == m["expected_surviving"], f"{m['id']}: got {ev['n_surviving_12']}, expected {m['expected_surviving']}"
-        res.append({"id": m["id"], "ref": m["ref"], **ev})
+        rec = {"id": m["id"], "ref": m["ref"], **ev}
+        if "novelty_status" in m:
+            rec["novelty_status"] = m["novelty_status"]
+            rec["prior_source"] = m["prior_source"]
+        res.append(rec)
 
     # Verify eq. (4.16) note: in hep-th/0504016v2 p.17 printed text writes "h12, h22, h34, h44" (wait: let's record exact computed list!)
     return {

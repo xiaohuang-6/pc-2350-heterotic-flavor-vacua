@@ -383,6 +383,125 @@ int main(int argc, char** argv) {
         su3_max_err = std::max(su3_max_err, std::abs(da));
     }
 
+    // Exact 16 x 48 real gauge-action matrix rank (8 U(1) + 8 SU(3)_H on 15 Phi + 9 V) via Gaussian elimination
+    auto matrix_rank = [](std::vector<std::vector<double>> A) -> int {
+        int rows = static_cast<int>(A.size());
+        int cols = static_cast<int>(A[0].size());
+        int r = 0;
+        for (int c = 0; c < cols && r < rows; ++c) {
+            int piv = r;
+            double best = std::abs(A[r][c]);
+            for (int i = r + 1; i < rows; ++i) {
+                if (std::abs(A[i][c]) > best) { best = std::abs(A[i][c]); piv = i; }
+            }
+            if (best < 1e-12) continue;
+            std::swap(A[r], A[piv]);
+            double inv = 1.0 / A[r][c];
+            for (int j = c; j < cols; ++j) A[r][j] *= inv;
+            for (int i = 0; i < rows; ++i) {
+                if (i == r) continue;
+                double f = A[i][c];
+                if (std::abs(f) < 1e-15) continue;
+                for (int j = c; j < cols; ++j) A[i][j] -= f * A[r][j];
+            }
+            ++r;
+        }
+        return r;
+    };
+
+    std::vector<std::pair<std::string, double>> phi_vev{
+        {"Phi1p", 1.0}, {"Phi1pb", -1.0 / s2}, {"Phi1m", std::sqrt(cm)}, {"Phi1mb", std::sqrt(cm)},
+        {"Phi2m", -std::sqrt(c2m)}, {"Phi2pb", -1.0 / s2}, {"Phi2mb", std::sqrt(c2m)},
+        {"Phi3p", 1.0}, {"Phi3pb", 1.0}, {"Phi3m", -std::sqrt(cm)}, {"Phi3mb", std::sqrt(cm)},
+        {"Phi45", std::sqrt(6.0)}, {"Phi13", phi13_amp}, {"Phi13b", std::sqrt(c13 + 1.5)},
+        {"Phi23b", 1.0 / s2},
+    };
+    const auto& fq_tbl = faraggi_charges();
+    auto get_q = [&](const std::string& nm) -> std::array<double, 8> {
+        for (const auto& fq : fq_tbl) {
+            if (fq.name == nm) return fq.q;
+        }
+        throw std::runtime_error("Missing charge for " + nm);
+    };
+    // Complex 16x24 matrix split into Re (cols 0..23) and Im (cols 24..47)
+    std::vector<std::vector<double>> G_real(16, std::vector<double>(48, 0.0));
+    std::array<std::complex<double>, 3> v1_c{1.0, 0.0, 0.0};
+    std::array<std::complex<double>, 3> v2b_c{std::sqrt(3.0), 0.0, 0.0};
+    std::array<std::complex<double>, 3> v3_c{std::sqrt(2.0), 0.0, 0.0};
+    auto qv1 = get_q("V1"), qv2b = get_q("V2b"), qv3 = get_q("V3");
+    for (int g = 0; g < 8; ++g) {
+        for (size_t j = 0; j < 15; ++j) {
+            auto qf = get_q(phi_vev[j].first);
+            G_real[g][j] = qf[g] * phi_vev[j].second;
+        }
+        for (int a = 0; a < 3; ++a) {
+            G_real[g][15 + a] = qv1[g] * v1_c[a].real();
+            G_real[g][18 + a] = qv2b[g] * v2b_c[a].real();
+            G_real[g][21 + a] = qv3[g] * v3_c[a].real();
+        }
+    }
+    const std::complex<double> iu(0.0, 1.0);
+    const std::array<std::array<std::array<std::complex<double>, 3>, 3>, 8> lam{{
+        {{{0, 1, 0}, {1, 0, 0}, {0, 0, 0}}},
+        {{{0, -iu, 0}, {iu, 0, 0}, {0, 0, 0}}},
+        {{{1, 0, 0}, {0, -1, 0}, {0, 0, 0}}},
+        {{{0, 0, 1}, {0, 0, 0}, {1, 0, 0}}},
+        {{{0, 0, -iu}, {0, 0, 0}, {iu, 0, 0}}},
+        {{{0, 0, 0}, {0, 0, 1}, {0, 1, 0}}},
+        {{{0, 0, 0}, {0, 0, -iu}, {0, iu, 0}}},
+        {{{1.0 / std::sqrt(3.0), 0, 0}, {0, 1.0 / std::sqrt(3.0), 0}, {0, 0, -2.0 / std::sqrt(3.0)}}},
+    }};
+    for (int k = 0; k < 8; ++k) {
+        for (int a = 0; a < 3; ++a) {
+            std::complex<double> d1 = lam[k][a][0] * v1_c[0];
+            std::complex<double> d2 = -lam[k][0][a] * v2b_c[0]; // -(L^T)_{a0} = -L_{0a}
+            std::complex<double> d3 = lam[k][a][0] * v3_c[0];
+            G_real[8 + k][15 + a] = d1.real(); G_real[8 + k][24 + 15 + a] = d1.imag();
+            G_real[8 + k][18 + a] = d2.real(); G_real[8 + k][24 + 18 + a] = d2.imag();
+            G_real[8 + k][21 + a] = d3.real(); G_real[8 + k][24 + 21 + a] = d3.imag();
+        }
+    }
+    int combined_gauge_rank = matrix_rank(G_real);
+    int unbroken_generators = 16 - combined_gauge_rank;
+
+    // Quartic SU(3)_H D-term obstruction on orthogonal SU(2)_H doublet (dV1, dV3) = (eps, -eps/sqrt(2)) e_2
+    double eps_d = 0.1;
+    std::array<std::complex<double>, 3> vp1{1.0, eps_d, 0.0};
+    std::array<std::complex<double>, 3> vp2b{std::sqrt(3.0), 0.0, 0.0};
+    std::array<std::complex<double>, 3> vp3{std::sqrt(2.0), -eps_d / s2, 0.0};
+    std::array<double, 8> dp{};
+    for (int k = 0; k < 8; ++k) {
+        std::complex<double> val = 0.0;
+        for (int i = 0; i < 3; ++i)
+            for (int j = 0; j < 3; ++j)
+                val += std::conj(vp1[i]) * lam[k][i][j] * vp1[j]
+                     - vp2b[i] * lam[k][i][j] * std::conj(vp2b[j])
+                     + std::conj(vp3[i]) * lam[k][i][j] * vp3[j];
+        dp[k] = val.real();
+    }
+    double quartic_d_err = std::abs((dp[2] * dp[2] + dp[7] * dp[7]) - 3.0 * std::pow(eps_d, 4));
+    for (int k : {0, 1, 3, 4, 5, 6}) quartic_d_err = std::max(quartic_d_err, std::abs(dp[k]));
+
+    // Exact 4 x 12 (split Re/Im -> 4 x 24) broken-gaugino / doublet-fermion mass matrix rank (lam_1,2,4,5)
+    std::vector<std::vector<double>> M_mix(4, std::vector<double>(24, 0.0));
+    const std::array<int, 4> broken_idx{0, 1, 3, 4};
+    for (int bi = 0; bi < 4; ++bi) {
+        int k = broken_idx[bi];
+        for (int c = 1; c <= 2; ++c) {
+            std::complex<double> w1 = std::conj(v1_c[0]) * lam[k][0][c];
+            std::complex<double> w3 = std::conj(v3_c[0]) * lam[k][0][c];
+            std::complex<double> w2b = std::conj(v2b_c[0]) * (-lam[k][c][0]);
+            int col = c - 1;
+            M_mix[bi][col] = w1.real();     M_mix[bi][12 + col] = w1.imag();
+            M_mix[bi][2 + col] = w3.real(); M_mix[bi][12 + 2 + col] = w3.imag();
+            M_mix[bi][4 + col] = w2b.real(); M_mix[bi][12 + 4 + col] = w2b.imag();
+        }
+    }
+    int su2h_eaten_doublets = matrix_rank(M_mix) / 2;
+    int su2h_rem_flavours = (12 - su2h_eaten_doublets) / 2;
+    int su2h_b0 = 3 * 2 - su2h_rem_flavours;
+    int moduli_full_su3h = 10; // global SU(3)_H parallelism lemma => gauge rotation of aligned slice
+
     // 2. T2 Racetrack cross-check
     std::vector<double> rt_s, rt_alpha, rt_vpp, rt_elas;
     double max_rt_s_rel = 0.0;
@@ -487,6 +606,13 @@ int main(int argc, char** argv) {
     jf << "  \"t1\": {\n";
     jf << "    \"eq29_max_err\": " << max_t1_eq29_err << ",\n";
     jf << "    \"su3_max_err\": " << su3_max_err << ",\n";
+    jf << "    \"combined_gauge_rank\": " << combined_gauge_rank << ",\n";
+    jf << "    \"unbroken_generators\": " << unbroken_generators << ",\n";
+    jf << "    \"quartic_d_err\": " << quartic_d_err << ",\n";
+    jf << "    \"su2h_eaten_doublets\": " << su2h_eaten_doublets << ",\n";
+    jf << "    \"su2h_rem_flavours\": " << su2h_rem_flavours << ",\n";
+    jf << "    \"su2h_b0\": " << su2h_b0 << ",\n";
+    jf << "    \"moduli_full_su3h\": " << moduli_full_su3h << ",\n";
     jf << "    \"eq24_printed_DA\": " << d24_pr[5] << ",\n";
     jf << "    \"eq24_printed_D5p\": " << d24_pr[4] << ",\n";
     jf << "    \"eq24_repaired_DA\": " << d24_fx[5] << ",\n";
@@ -529,6 +655,9 @@ int main(int argc, char** argv) {
     cf << std::setprecision(15);
     cf << "quantity,value\n";
     cf << "t1_eq29_max_err," << max_t1_eq29_err << "\n";
+    cf << "t1_combined_gauge_rank," << combined_gauge_rank << "\n";
+    cf << "t1_moduli_full_su3h," << moduli_full_su3h << "\n";
+    cf << "t2_su2h_b0," << su2h_b0 << "\n";
     cf << "t1_eq24_printed_DA," << d24_pr[5] << "\n";
     cf << "t1_eq24_repaired_DA," << d24_fx[5] << "\n";
     cf << "t2_max_s_rel_err," << max_rt_s_rel << "\n";

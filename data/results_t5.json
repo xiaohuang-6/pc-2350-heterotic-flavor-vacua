@@ -5,6 +5,8 @@
       "n_projected_12": 12,
       "n_surviving_12": 0,
       "n_surviving_36_full": 0,
+      "novelty_status": "known_result_reverified",
+      "prior_source": "A. E. Faraggi, hep-th/0504016v2, Section 4 (immediately after Eq. (4.31), p. 20), for the model of Table (2.13); Eq. (4.27) has minor print typo y1 w6, yb1 wb6 while following text gives y1 w5 matching Table (2.13).",
       "projected": [
         "h_11",
         "h_12",
@@ -19,7 +21,7 @@
         "h_65",
         "h_66"
       ],
-      "ref": "hep-th/9208023 Table 1 (eq. 2.13 of hep-th/0504016v2)",
+      "ref": "hep-th/9208023 Table 1; identical boundary conditions to hep-th/0504016v2 Table (2.13)",
       "surviving": []
     },
     {

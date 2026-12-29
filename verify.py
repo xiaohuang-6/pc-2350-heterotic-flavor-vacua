@@ -6,7 +6,7 @@ Refuses python3 -O / -OO, validates manifest.json SHA-256 digests, re-derives
 core SymPy / 80-dps python-flint Arb / 80-dps mpmath theorems, verifies
 machine-epsilon agreement against zero-dependency ISO C++17 outputs, checks
 audit_report.json for zero hardcoded booleans and exact dynamic statuses,
-checks hygiene (PYC_COUNT=0, LEAK_HITS=0), and executes 28 adversarial tamper tests.
+checks hygiene (PYC_COUNT=0, LEAK_HITS=0), and executes 36 adversarial/regression tamper tests.
 
 License: Apache-2.0
 """
@@ -22,7 +22,8 @@ import tempfile
 from pathlib import Path
 
 if not __debug__:
-    raise SystemExit("ERROR: python3 -O / -OO is refused.")
+    print("ERROR: python3 -O / -OO is refused.", file=sys.stderr)
+    raise SystemExit(2)
 
 import mpmath as mp
 import sympy as sp
@@ -213,14 +214,31 @@ def validate_dir(base: Path, refs: dict, check_manifest: bool = True, check_hygi
     assert t1["ckm_eq29"]["charge_matrix_rank"] == 7
     assert t1["ckm_eq29"]["unbroken_U1_vector_U1p_to_U8"] == [0, 0, 0, 0, 0, 0, 5, 1]
     assert t1["ckm_eq29"]["f_term_jacobian_rank"] == 3
+    assert t1["ckm_eq29"]["combined_gauge_rank_u1_su3h"] == 11
+    assert t1["ckm_eq29"]["unbroken_gauge_generators_count"] == 5
+    assert t1["ckm_eq29"]["su3h_parallelism_lambda_forced_zero"] is True
+    assert t1["ckm_eq29"]["linearized_tangent_complex_dim_full"] == 12
+    assert t1["ckm_eq29"]["quartic_lifted_su2_doublet_d3_sq_plus_d8_sq"] == "3*eps**4"
     assert t1["ckm_eq29"]["complex_moduli_aligned"] == 10
-    assert t1["ckm_eq29"]["complex_moduli_full_su3h"] == 11
+    assert t1["ckm_eq29"]["complex_moduli_full_su3h"] == 10
     assert t1["operator_gauge_audit"]["Eq30_12_printed_Phi45b"]["invariant"] is False
     assert t1["operator_gauge_audit"]["Eq30_12_repaired_Phi45"]["invariant"] is True
 
     # T2 checks
     assert t2["hidden_sectors"][0]["b0"] == 11
     assert t2["hidden_sectors"][3]["b0"] == 2
+    su2_eq28 = t2["hidden_sectors"][6]
+    assert su2_eq28["name"] == "SU(2)_H_after_xi2_and_superHiggs_5pairs"
+    assert su2_eq28["Nf"] == 5 and su2_eq28["b0"] == 1
+    assert su2_eq28["asymptotically_free"] is True
+    assert su2_eq28["in_seiberg_conformal_window"] is True
+    assert su2_eq28["ads_superpotential_regime"] is False
+    assert t2["xi_threshold_coupling"]["SU2_H_after_xi2_and_superHiggs_eaten_doublets"] == 2
+    assert t2["xi_threshold_coupling"]["SU2_H_remaining_doublets"] == 10
+    assert t2["xi_threshold_coupling"]["SU2_H_remaining_flavours"] == 5
+    assert t2["xi_threshold_coupling"]["SU2_H_b0"] == 1
+    assert "available_condensate_summary_eq28" in t2
+    assert all("availability_on_eq28_vacuum" in m for m in t2["racetrack_models"])
     assert t2["single_condensate_nogo"]["quadratic_factor_discriminant"] == -16
     assert t2["single_condensate_nogo"]["strictly_negative_for_all_positive_s_a"] is True
     assert t2["xi_threshold_coupling"]["SU5_H_Nf3_ADS_dlnW_dlnxi1"] == "1/2"
@@ -264,6 +282,8 @@ def validate_dir(base: Path, refs: dict, check_manifest: bool = True, check_hygi
     assert abs(float(t4["model_1"]["su_desc_GeV"][2]) - refs["m1_mu"]) < 1e-12
     assert abs(float(t4["model_1"]["Vckm_abs_asc_eqA3_order"][0][2]) - refs["m1_vub_asc"]) < 1e-10
     assert abs(float(t4["model_2"]["v_ew_GeV"]) - refs["m2_vew"]) < 1e-8
+    assert t4["parameter_budget"]["faraggi_model1_unfixed_complex_moduli_aligned"] == 10
+    assert t4["parameter_budget"]["faraggi_model1_unfixed_complex_moduli_full"] == 10
     max_t4_cpp_rel = max(
         abs(cpp["t4"]["m1_su_desc"][i] - float(t4["model_1"]["su_desc_GeV"][i])) / float(t4["model_1"]["su_desc_GeV"][i])
         for i in range(3)
@@ -280,11 +300,22 @@ def validate_dir(base: Path, refs: dict, check_manifest: bool = True, check_hygi
     # T5 checks
     got_t5 = [m["n_surviving_12"] for m in t5["models"]]
     assert got_t5 == refs["t5_exp"], f"T5 mismatch: {got_t5} != {refs['t5_exp']}"
+    assert t5["models"][0]["novelty_status"] == "known_result_reverified"
+    assert "hep-th/0504016" in t5["models"][0]["prior_source"]
+    assert "4.31" in t5["models"][0]["prior_source"]
+    assert "2.13" in t5["models"][0]["prior_source"]
     assert cpp["t5_surviving"] == refs["t5_exp"]
 
     # T1 C++17 checks
     assert cpp["t1"]["eq29_max_err"] < 1e-14
     assert cpp["t1"]["su3_max_err"] < 1e-15
+    assert cpp["t1"]["combined_gauge_rank"] == 11
+    assert cpp["t1"]["unbroken_generators"] == 5
+    assert cpp["t1"]["quartic_d_err"] < 1e-15
+    assert cpp["t1"]["su2h_eaten_doublets"] == 2
+    assert cpp["t1"]["su2h_rem_flavours"] == 5
+    assert cpp["t1"]["su2h_b0"] == 1
+    assert cpp["t1"]["moduli_full_su3h"] == 10
     assert abs(cpp["t1"]["eq24_printed_DA"] - (-18.0)) < 1e-15
     assert abs(cpp["t1"]["eq24_repaired_DA"] - (-15.0)) < 1e-15
 
@@ -337,6 +368,9 @@ def validate_dir(base: Path, refs: dict, check_manifest: bool = True, check_hygi
 
     return {
         "T1_eq29_err": cpp["t1"]["eq29_max_err"],
+        "T1_gauge_rank": cpp["t1"]["combined_gauge_rank"],
+        "T1_moduli_full": cpp["t1"]["moduli_full_su3h"],
+        "T2_su2h_b0": cpp["t1"]["su2h_b0"],
         "T2_rel": max_t2_cpp_rel,
         "T3_rel": max_t3_cpp_rel,
         "T4_rel": max_t4_cpp_rel,
@@ -384,6 +418,14 @@ def run_tamper_tests(refs: dict):
         ("T26_cpp_rt_s_star", "data/cpp_results.json", lambda d: d["t2"]["racetrack"][0].__setitem__("s_star", d["t2"]["racetrack"][0]["s_star"] + 1e-6), False),
         ("T27_csv_m1_mu", "data/cpp_summary.csv", None, False),
         ("T28_manifest_sha", "manifest.json", lambda d: d["files"].__setitem__("data/results_t1.json", "0" * 64), True),
+        ("T29_t1_combined_gauge_rank_12", "data/results_t1.json", lambda d: d["ckm_eq29"].__setitem__("combined_gauge_rank_u1_su3h", 12), False),
+        ("T30_t1_moduli_full_11", "data/results_t1.json", lambda d: d["ckm_eq29"].__setitem__("complex_moduli_full_su3h", 11), False),
+        ("T31_t2_su2h_b0_0", "data/results_t2.json", lambda d: d["hidden_sectors"][6].__setitem__("b0", 0), False),
+        ("T32_t2_su2h_eaten_doublets_0", "data/results_t2.json", lambda d: d["xi_threshold_coupling"].__setitem__("SU2_H_after_xi2_and_superHiggs_eaten_doublets", 0), False),
+        ("T33_t4_moduli_full_11", "data/results_t4.json", lambda d: d["parameter_budget"].__setitem__("faraggi_model1_unfixed_complex_moduli_full", 11), False),
+        ("T34_t5_novelty_status", "data/results_t5.json", lambda d: d["models"][0].__setitem__("novelty_status", "new_result"), False),
+        ("T35_cpp_gauge_rank_12", "data/cpp_results.json", lambda d: d["t1"].__setitem__("combined_gauge_rank", 12), False),
+        ("T36_cpp_su2h_b0_0", "data/cpp_results.json", lambda d: d["t1"].__setitem__("su2h_b0", 0), False),
     ]
     rejected = 0
     with tempfile.TemporaryDirectory() as td:
@@ -420,6 +462,7 @@ def main():
     man = load_json(ROOT / "manifest.json")
     print(f"MANIFEST_FILES={len(man['files'])}")
     print(f"CPP17_VS_ARB_T1_EQ29_ERR={res['T1_eq29_err']:.3e}")
+    print(f"T1_COMBINED_GAUGE_RANK={res['T1_gauge_rank']} T1_MODULI_FULL={res['T1_moduli_full']} T2_SU2H_B0={res['T2_su2h_b0']}")
     print(f"CPP17_VS_ARB_T2_MAX_REL={res['T2_rel']:.3e}")
     print(f"CPP17_VS_MPMATH_T3_MAX_REL={res['T3_rel']:.3e}")
     print(f"CPP17_VS_MPMATH_T4_MAX_REL={res['T4_rel']:.3e}")

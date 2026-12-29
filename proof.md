@@ -64,10 +64,12 @@ On the support of Eq. (28) (18 charged complex fields on the $SU(3)_H$-aligned s
 
 - **Exact $D$-flatness (`AUD-03`, `AUD-04`):** $(D'_1, D'_2, D'_3, D'_4, D'_5, D_A, D_7, D_8)/c_0 = (0, 0, 0, 0, 0, -15, 0, 0)$.
 - **Exact cubic $F$-flatness:** $F_{\bar{\Phi}_{12}} = F_{\Phi_{12}} = F_{\xi_3} = 0$ identically (80-dps Arb balls contain $0$ with radii $\le 1.627 \times 10^{-80}$). All remaining 32 cubic $F$-terms vanish because $\Phi_{12} = \bar{\Phi}_{12} = \Phi_{23} = \bar{\Phi}_{45} = \xi_3 = 0$ and $H_k = 0$.
-- **Exact non-Abelian $SU(3)_H \to SU(2)_H$ $D$-flatness:** Aligning $V_1, V_3 \in \mathbf{3}$ and $\bar{V}_2 \in \bar{\mathbf{3}}$ along $e_1$ with $|V_1|^2 = 1$, $|\bar{V}_2|^2 = 3$, $|V_3|^2 = 2$ gives $D^a_{SU(3)_H} = (1 - 3 + 2)(T^a)_{11} = 0$ for all eight Gell-Mann generators $\lambda_1, \dots, \lambda_8$ (C++17 residual `0`).
-- **Exact moduli-space dimension:** The $8 \times 18$ Abelian charge matrix $Q$ has **$\mathrm{rank}(Q) = 7$** (not $8$), with unique null vector $(0,0,0,0,0,0,5,1)$ corresponding to the **unbroken** hidden Abelian symmetry $U_H = 5 U_7 + U_8$. The cubic $F$-term Jacobian at Eq. (29) has exact **$\mathrm{rank}(J) = 3$**. Hence:
+- **Exact non-Abelian $SU(3)_H \to SU(2)_H$ $D$-flatness and parallelism lemma:** Defining $M \equiv V_1 V_1^\dagger + V_3 V_3^\dagger - \bar{V}_2^*(\bar{V}_2^*)^\dagger$ for $V_1, V_3 \in \mathbf{3}$ and $\bar{V}_2 \in \bar{\mathbf{3}}$, the eight Gell-Mann $D$-flatness conditions $D^a_{SU(3)_H} = \mathrm{Tr}(\lambda^a M) = 0$ hold if and only if $M = \lambda I_3$ for some $\lambda \in \mathbb{R}$. Because $\mathrm{rank}(V_1 V_1^\dagger + V_3 V_3^\dagger) \le 2$, any nonzero $u \in \ker(V_1 V_1^\dagger + V_3 V_3^\dagger)$ gives $0 = \lambda\|u\|^2 + |u^\dagger \bar{V}_2^*|^2 \implies \lambda \le 0$. Conversely, because $\dim(\bar{V}_2^*)^\perp \ge 2$, any nonzero $z \in (\bar{V}_2^*)^\perp$ gives $0 \le |z^\dagger V_1|^2 + |z^\dagger V_3|^2 = \lambda\|z\|^2 \implies \lambda \ge 0$. Hence **$\lambda = 0$** and $V_1 V_1^\dagger + V_3 V_3^\dagger = \bar{V}_2^*(\bar{V}_2^*)^\dagger$, forcing $V_1, V_3$, and $\bar{V}_2^*$ to be **mutually parallel** with $\|V_1\|^2 + \|V_3\|^2 = \|\bar{V}_2\|^2$. Every exact nonlinear $D$-flat point on the Eq. (28) support is therefore an $SU(3)_H$ rotation of the aligned slice $e_1 = (1,0,0)^\top$, where $|V_1|^2 = 1$, $|\bar{V}_2|^2 = 3$, $|V_3|^2 = 2$ gives $D^a_{SU(3)_H} = (1 - 3 + 2)(\lambda^a)_{11} = 0$ for all $a = 1, \dots, 8$ (C++17 residual `0`).
+- **Exact combined gauge rank and moduli-space dimension:** The $8 \times 18$ Abelian charge matrix $Q$ on the aligned slice has $\mathrm{rank}(Q) = 7$ (null vector $(0,0,0,0,0,0,5,1)$ corresponding to $U_H = 5 U_7 + U_8$). Including all eight $SU(3)_H$ generators acting on all 24 charged complex fields ($15\,\Phi + 3 \times 3\,V$), the full $16 \times 24$ gauge-action matrix $G$ has exact **$\mathrm{rank}(G) = 11$** (not `12`!), verified symbolically in SymPy and independently by Gaussian elimination in ISO C++17. The reason is that on the Eq. (29) VEVs (and on all 15 $\Phi$ singlets, which carry $Q_7 = Q_8 = 0$), the diagonal broken $SU(3)_H$ generator $H = \mathrm{diag}(2,-1,-1) = \frac{1}{2}(3\lambda_3 + \sqrt{3}\lambda_8)$ already lies in the span of $U_7, U_8$:
+  $$H = -4 U_7 = \frac{4}{5} U_8 \quad \text{on } \{\Phi_{15}, V_1, \bar{V}_2, V_3\}|_{\text{Eq. (29)}}.$$
+  Consequently there are `5` unbroken gauge generators spanning $SU(2)_H \times U(1)_H \times U(1)'_H$, namely $\lambda_6, \lambda_7, \frac{1}{2}(\lambda_3 - \sqrt{3}\lambda_8)$ for $SU(2)_H$, $U_H = 5 U_7 + U_8$, and $U'_H = 4 U_7 + H$. The cubic $F$-term Jacobian has exact $\mathrm{rank}(J_F) = 3$ and satisfies exact gauge transversality $J_F G^\top = 0$ (and real Jacobians satisfy $\mathrm{rank}(J_D) = 11$, $\mathrm{rank}(J_{F,\mathbb{R}}) = 6$, $\mathrm{rank}([J_D; J_{F,\mathbb{R}}]) = 17$, $\mathrm{rank}(G_{\mathbb{R}}) = 11$). Hence:
   - On the aligned Abelian slice: $(18 + 2) - 7 - 3 = \mathbf{10}$ unfixed complex flat moduli (including $\xi_1, \xi_2$; `13` radial $D$-flat directions before $F$-terms).
-  - On the full $SU(3)_H$ slice ($15\,\Phi + 9\,V + 2\,\xi = 26$ complex fields, minus $7$ broken $U(1)$ + $5$ broken $SU(3)_H/SU(2)_H$ gauge quotients, minus $3$ $F$-terms): **$\mathbf{11}$** unfixed complex flat moduli.
+  - On the **full $SU(3)_H$ slice**: because every exact nonlinear $D$-flat point is an $SU(3)_H$ gauge rotation of the aligned slice (parallelism lemma above), the exact nonlinear moduli space also has **$\mathbf{10}$** unfixed complex flat moduli (not `11`!). Note the distinction with the linearized tangent space, which has dimension $(15 + 9 + 2) - 11 - 3 = 12$ complex (`24` real): the two extra linearized zero modes are the surviving orthogonal $SU(2)_H$ doublet $(\delta V_1, \delta V_3) = (\epsilon, -\epsilon/\sqrt{2}) e_a$ ($a = 2, 3$), which satisfies $dD = 0$ and $dF = 0$ at first order but is lifted at quartic order by $SU(3)_H$ $D$-terms ($D_3 = -\frac{3}{2}|\epsilon|^2$, $D_8 = +\frac{\sqrt{3}}{2}|\epsilon|^2$, $D_3^2 + D_8^2 = 3|\epsilon|^4 > 0$, verified symbolically in SymPy and numerically in C++17).
 - **Phase reduction:** For arbitrary phases $(\alpha, \beta, \gamma)$ on $(V_1, \bar{V}_2, V_3)$, only the gauge-invariant bilinears $V_3\bar{V}_2$ and $V_1\bar{V}_2$ enter $M_u$ and $M_d$, leaving only the two phase differences $(\gamma - \beta, \alpha - \beta)$.
 
 ---
@@ -78,20 +80,25 @@ On the support of Eq. (28) (18 charged complex fields on the $SU(3)_H$-aligned s
 
 From `hep-th/9208023v1` Tables 2 and 3, Model 1's hidden sector $SU(5)_H \times SU(3)_H$ has $b_0 = 3 N_c - N_f$:
 
-| Sector | $N_c$ | $N_f$ (pairs) | $b_0 = 3N_c - N_f$ | ADS ($N_f < N_c$)? | $\Lambda/M$ at $\alpha_U = 1/24$ | $\Lambda/M$ at $\alpha_U = 0.06$ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| $SU(5)_H$ full massless ($V_{3,4,7,8,11,12}, H_{19,20}$) | 5 | 4 | 11 | yes | $1.1126 \times 10^{-6}$ | $7.3371 \times 10^{-5}$ |
-| $SU(5)_H$ after $\langle\xi_1\rangle H_{19}H_{20}$ mass | 5 | 3 | 12 | yes | $3.4873 \times 10^{-6}$ | $1.6221 \times 10^{-4}$ |
-| $SU(5)_H$ pure SYM | 5 | 0 | 15 | yes | $4.3052 \times 10^{-5}$ | $9.2908 \times 10^{-4}$ |
-| $SU(3)_H$ full massless ($V_{1,2,5,6,9,10}, H_{1,2,5,6,9,10,13,14}$) | 3 | 7 | 2 | no | $1.7987 \times 10^{-33}$ | $1.8214 \times 10^{-23}$ |
-| $SU(3)_H$ after $\langle\xi_2\rangle H_{13}H_{14}$ mass | 3 | 6 | 3 | no | $1.4790 \times 10^{-22}$ | $6.9225 \times 10^{-16}$ |
-| $SU(3)_H$ pure SYM | 3 | 0 | 9 | yes | $5.2884 \times 10^{-8}$ | $8.8461 \times 10^{-6}$ |
-| $SU(2)_H$ unbroken (6 pairs) | 2 | 6 | 0 | no | none ($b_0=0$) | none ($b_0=0$) |
-| $SU(2)_H$ pure SYM | 2 | 0 | 6 | yes | $1.2162 \times 10^{-11}$ | $2.6311 \times 10^{-8}$ |
-| $SU(7)_H$ full ($N_f=8$, `hep-ph/9301261v1` Sec. 4) | 7 | 8 | 13 | no | $9.1686 \times 10^{-6}$ | $3.1739 \times 10^{-4}$ |
-| $SU(7)_H$ pure SYM | 7 | 0 | 21 | yes | $7.6107 \times 10^{-4}$ | $6.8285 \times 10^{-3}$ |
+| Sector | $N_c$ | $N_f$ (pairs) | $b_0 = 3N_c - N_f$ | ADS ($N_f < N_c$)? | Eq. (28) status | $\Lambda/M$ at $\alpha_U = 1/24$ | $\Lambda/M$ at $\alpha_U = 0.06$ |
+| :--- | :---: | :---: | :---: | :---: | :--- | :---: | :---: |
+| $SU(5)_H$ full massless ($V_{3,4,7,8,11,12}, H_{19,20}$) | 5 | 4 | 11 | yes | above $\langle\xi_1\rangle$ | $1.1126 \times 10^{-6}$ | $7.3371 \times 10^{-5}$ |
+| $SU(5)_H$ after $\langle\xi_1\rangle H_{19}H_{20}$ mass | 5 | 3 | 12 | yes | **available (ADS)** | $3.4873 \times 10^{-6}$ | $1.6221 \times 10^{-4}$ |
+| $SU(5)_H$ pure SYM | 5 | 0 | 15 | yes | cond. (decouple $T_{1..3}$) | $4.3052 \times 10^{-5}$ | $9.2908 \times 10^{-4}$ |
+| $SU(3)_H$ full massless ($V_{1,2,5,6,9,10}, H_{1,2,5,6,9,10,13,14}$) | 3 | 7 | 2 | no | unavail. (broken, $>\xi_2$) | $1.7987 \times 10^{-33}$ | $1.8214 \times 10^{-23}$ |
+| $SU(3)_H$ after $\langle\xi_2\rangle H_{13}H_{14}$ mass | 3 | 6 | 3 | no | above $V_i$ scale | $1.4790 \times 10^{-22}$ | $6.9225 \times 10^{-16}$ |
+| $SU(3)_H$ pure SYM | 3 | 0 | 9 | yes | unavail. ($SU(3)_H$ broken) | $5.2884 \times 10^{-8}$ | $8.8461 \times 10^{-6}$ |
+| **$SU(2)_H$ after $\langle\xi_2\rangle$ & super-Higgs (10 doublets)** | **2** | **5** | **1** | **no** | **unbroken; Seiberg window** | **$3.2355 \times 10^{-66}$** | **$3.3173 \times 10^{-46}$** |
+| $SU(2)_H$ pre-$\xi_2$ massless (12 doublets) | 2 | 6 | 0 | no | unavail. ($\xi_2$ gives $H_{13,14}$ mass) | none ($b_0=0$) | none ($b_0=0$) |
+| $SU(2)_H$ pure SYM | 2 | 0 | 6 | yes | cond. (decouple 5 flavours) | $1.2162 \times 10^{-11}$ | $2.6311 \times 10^{-8}$ |
+| $SU(7)_H$ full ($N_f=8$, `hep-ph/9301261v1` Sec. 4) | 7 | 8 | 13 | no | diff. model | $9.1686 \times 10^{-6}$ | $3.1739 \times 10^{-4}$ |
+| $SU(7)_H$ pure SYM | 7 | 0 | 21 | yes | diff. model | $7.6107 \times 10^{-4}$ | $6.8285 \times 10^{-3}$ |
 
-Crucially, on the Eq. (28) CKM vacuum, $V_1, \bar{V}_2, V_3$ break $SU(3)_H \to SU(2)_H$, $\langle\xi_1\rangle$ gives mass to $H_{19}H_{20}$, and $\langle\xi_2\rangle$ gives mass to $H_{13}H_{14}$, leaving the unbroken $SU(2)_H$ **one-loop conformal** ($b_0 = 0$) unless additional pairs decouple.
+Crucially, on the Eq. (28) CKM vacuum, $\langle\xi_1\rangle \sim M/12$ decouples $H_{19}H_{20}$ (leaving $SU(5)_H$ with $N_f = 3$, $b_0 = 12$ in the ADS regime), $\langle\xi_2\rangle \sim M/4$ decouples $H_{13}H_{14}$ above the $V_i \sim \sqrt{c_0} = \alpha_U M$ scale (leaving $SU(3)_H$ with $6$ flavours, $b_0 = 3$), and then $V_1, \bar{V}_2, V_3$ break $SU(3)_H \to SU(2)_H$. Decomposing the $6$ pairs ($\mathbf{3} + \bar{\mathbf{3}}$) under $SU(2)_H$ yields `12` doublets (plus `12` singlets), and by the $\mathcal{N}=1$ **super-Higgs mechanism** the `4` broken off-diagonal gauginos ($\lambda_1, \lambda_2, \lambda_4, \lambda_5$) eat **`2` $SU(2)_H$ doublets** (the doublet of $\bar{V}_2$ and the parallel combination of $V_1, V_3$; the broken diagonal gaugino eats `1` singlet). SymPy and C++17 verify that the $4 \times 24$ broken-gaugino/doublet-fermion mixing matrix has exact rank `4` (`2` eaten doublets), leaving **`10` light $SU(2)_H$ doublets = `5` vector-like flavours** ($N_f = 5$, $N_c = 2$). Therefore:
+
+$$b_0(SU(2)_H) = 3 N_c - N_f = 3(2) - 5 = \mathbf{1} > 0,$$
+
+so the unbroken $SU(2)_H$ is **asymptotically free — NOT one-loop conformal** ($b_0 = 0$ applies only if $\xi_2 = 0$ leaves $H_{13}H_{14}$ massless). Without threshold matching, $\Lambda_{SU(2)_H}/M = \exp(-2\pi/\alpha_U) = 3.2355 \times 10^{-66}$ at $\alpha_U = 1/24$ (`1.8636 × 10^{-63}` matched at $\mu = \sqrt{c_0} = \alpha_U M$ from $b_3 = 3 \to b_2 = 1$; `3.1060 × 10^{-64}` at $\mu = \sqrt{6c_0}$). Moreover, $N_f = 5$ lies inside **Seiberg's conformal window** ($\frac{3}{2} N_c < N_f < 3 N_c$, i.e. $3 < 5 < 6$, magnetic dual $SU(3)$ with $5$ flavours), so $SU(2)_H$ generates **no** ADS superpotential and no standard gaugino condensate unless at least 4 of its 5 flavours decouple.
 
 ### 2.2 Exact single-condensate runaway no-go
 
@@ -113,15 +120,15 @@ $$
 
 Its unique minimum lies at $s_{\mathrm{pk}} = \bigl(-(a_1+a_2)+\sqrt{(a_1+a_2)^2+4a_1 a_2}\bigr)/(4a_1 a_2) > 0$, and $g(s)$ is strictly increasing on $(s_{\mathrm{pk}}, +\infty)$. Certified 80-dps Arb bisection solves $g(s_*) = 0$ to residual $\le 1.48 \times 10^{-80}$:
 
-| Condensate pair $(b_1, b_2)$ | $\ln(c_2/c_1)$ at $\alpha_U = 1/24$ | $c_2/c_1$ required | $V_{\mathrm{AdS}}(s_*)$ | $V''_{\mathrm{ns}}(s_*)$ | $\partial\ln\alpha_U/\partial\ln(c_2/c_1)$ | $\alpha_U$ at $c_2/c_1 = 1$ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| $SU(5)_{N_f=3}$ vs $SU(2)_{\mathrm{pure}}$ $(12, 6)$ | $37.012531$ | $1.1867 \times 10^{16}$ | $-3.4854 \times 10^{-34}$ | $2.1411 \times 10^{-27}$ | $-0.026530$ | $4.6236$ |
-| $SU(5)_{\mathrm{pure}}$ vs $SU(3)_{\mathrm{pure}}$ $(15, 9)$ | $19.601912$ | $3.2584 \times 10^{8}$ | $-7.8449 \times 10^{-28}$ | $1.3885 \times 10^{-21}$ | $-0.049752$ | $3.3158$ |
-| $SU(5)_{N_f=3}$ vs $SU(5)_{N_f=4}$ $(12, 11)$ | $3.341272$ | $28.255$ | $-9.5763 \times 10^{-36}$ | $1.7690 \times 10^{-29}$ | $-0.291876$ | $3.2834$ |
-| $SU(5)_{\mathrm{pure}}$ vs $SU(5)_{N_f=1}$ $(15, 14)$ | $2.086330$ | $8.0553$ | $-2.1555 \times 10^{-29}$ | $1.5933 \times 10^{-23}$ | $-0.464433$ | $2.6025$ |
-| $SU(7)_{\mathrm{pure}}$ vs $SU(5)_{\mathrm{pure}}$ $(21, 15)$ | $8.286970$ | $3971.8$ | $-1.2057 \times 10^{-20}$ | $4.0196 \times 10^{-15}$ | $-0.116136$ | $2.1442$ |
+| Condensate pair $(b_1, b_2)$ | Available on Eq. (28)? | $\ln(c_2/c_1)$ at $\alpha_U = 1/24$ | $c_2/c_1$ required | $V_{\mathrm{AdS}}(s_*)$ | $V''_{\mathrm{ns}}(s_*)$ | $\partial\ln\alpha_U/\partial\ln(c_2/c_1)$ | $\alpha_U$ at $c_2/c_1 = 1$ |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| $SU(5)_{N_f=3}$ vs $SU(2)_{\mathrm{pure}}$ $(12, 6)$ | cond. ($SU(5)$ ok; $SU(2)$ needs 5 pairs massive) | $37.012531$ | $1.1867 \times 10^{16}$ | $-3.4854 \times 10^{-34}$ | $2.1411 \times 10^{-27}$ | $-0.026530$ | $4.6236$ |
+| $SU(5)_{\mathrm{pure}}$ vs $SU(3)_{\mathrm{pure}}$ $(15, 9)$ | **no** ($SU(3)_H$ broken to $SU(2)_H$) | $19.601912$ | $3.2584 \times 10^{8}$ | $-7.8449 \times 10^{-28}$ | $1.3885 \times 10^{-21}$ | $-0.049752$ | $3.3158$ |
+| $SU(5)_{N_f=3}$ vs $SU(5)_{N_f=4}$ $(12, 11)$ | aux. (single $SU(5)_H$ group) | $3.341272$ | $28.255$ | $-9.5763 \times 10^{-36}$ | $1.7690 \times 10^{-29}$ | $-0.291876$ | $3.2834$ |
+| $SU(5)_{\mathrm{pure}}$ vs $SU(5)_{N_f=1}$ $(15, 14)$ | aux. (single $SU(5)_H$ group) | $2.086330$ | $8.0553$ | $-2.1555 \times 10^{-29}$ | $1.5933 \times 10^{-23}$ | $-0.464433$ | $2.6025$ |
+| $SU(7)_{\mathrm{pure}}$ vs $SU(5)_{\mathrm{pure}}$ $(21, 15)$ | diff. model (`hep-ph/9301261`) | $8.286970$ | $3971.8$ | $-1.2057 \times 10^{-20}$ | $4.0196 \times 10^{-15}$ | $-0.116136$ | $2.1442$ |
 
-In all five cases, $V''_{\mathrm{ns}}(s_*) = 4 s_* (\partial_s D_S W)^2 > 0$ (strict no-scale minimum with $V_{\mathrm{ns}}(s_*) \le 5.7 \times 10^{-161}$) and full SUGRA yields negative AdS energy $V_{\mathrm{AdS}}(s_*) < 0$. Setting $c_2/c_1 = 1$ always pushes the unique root on $(s_{\mathrm{pk}}, +\infty)$ to **non-perturbative strong coupling** ($\alpha_U \in [2.14, 4.62]$). Model 1's minimal $(12,6)$ or $(15,9)$ hidden sector therefore cannot stabilize $\alpha_U \approx 1/24$ without exponentially tuned prefactors $c_2/c_1 \sim 10^8\text{–}10^{16}$.
+**Availability on the Eq. (28) CKM vacuum:** Because $V_1, \bar{V}_2, V_3$ break $SU(3)_H \to SU(2)_H$, **none** of the five two-condensate racetrack pairs is automatically active with $W_3$ alone. Only the single $SU(5)_H$ condensate ($N_f = 3$, $b_0 = 12$, ADS regime; or $b_0 = 15$ if $T_{1,2,3}$ also decouple) is present automatically — triggering the single-condensate runaway no-go of §2.2 unless either a constant $W_0$ is tuned to $10^{-15}\text{–}10^{-12}$ or higher-order operators decouple all 5 remaining $SU(2)_H$ flavours ($10$ doublets) to activate the conditional $(12, 6)$ racetrack. Even in that conditional $(12, 6)$ case (and in all four other benchmark pairs), $V''_{\mathrm{ns}}(s_*) = 4 s_* (\partial_s D_S W)^2 > 0$ (strict no-scale minimum with $V_{\mathrm{ns}}(s_*) \le 5.7 \times 10^{-161}$), full SUGRA yields negative AdS energy $V_{\mathrm{AdS}}(s_*) < 0$, and setting $c_2/c_1 = 1$ always pushes the unique root on $(s_{\mathrm{pk}}, +\infty)$ to **non-perturbative strong coupling** ($\alpha_U \in [2.14, 4.62]$), so stabilizing $\alpha_U \approx 1/24$ still requires $c_2/c_1 \sim 10^{16}$ for $(12,6)$ (or $10^8$ for $(15,9)$ on an unbroken-$SU(3)_H$ vacuum).
 
 ### 2.4 Threshold coupling of $(\xi_1, \xi_2)$ to the gaugino condensate
 
@@ -169,20 +176,20 @@ For Models 1 and 2 on $X_{6770}/\mathbb{Z}_2$ (`h^{1,1}=5, h^{2,1}=21`), exact a
 
 ---
 
-## Theorem 5 — Asymmetric Boundary Conditions & Untwisted Moduli Projection
+## Theorem 5 — Re-Verification of Untwisted Moduli Projection in Asymmetric Free-Fermionic Models
 
-Checking the exact $\mathbb{Z}_2^3$ parity of $\alpha, \beta, \gamma$ (together with $b_1, b_2, b_3$) on all 12 block-diagonal and all 36 general untwisted Thirring moduli $h_{ij} = (y^i \omega^i)(\bar{y}^j \bar{\omega}^j)$:
+**Attribution (known result re-verified, not claimed as new):** That all untwisted geometrical moduli are projected out ($T_k = U_k = 0$, `0/12` surviving) in Model 1 is a **known result** already established by A. E. Faraggi, `hep-th/0504016v2`, Section 4 (immediately after Eq. (4.31), p. 20), for the model of Table (2.13), whose boundary conditions are identical to Model 1 (`hep-th/9208023v1` Table 1). Here we explicitly re-verify that known result — and contrast it against five companion models from `hep-th/0504016v2` — by checking the exact $\mathbb{Z}_2^3$ parity of $\alpha, \beta, \gamma$ (together with $b_1, b_2, b_3$) on all 12 block-diagonal and all 36 general untwisted Thirring moduli $h_{ij} = (y^i \omega^i)(\bar{y}^j \bar{\omega}^j)$:
 
-| Model | Reference | Surviving / 12 | Surviving / 36 | Projected |
-| :--- | :--- | :---: | :---: | :--- |
-| Model 1 | `hep-th/9208023v1` Table 1 | **0** | **0** | all 12 |
-| Symmetric | `hep-th/0504016v2` Eq. (2.12) | 12 | 12 | none |
-| 1-complex | `hep-th/0504016v2` Eq. (4.10) | 8 | 8 | $h_{12}, h_{22}, h_{33}, h_{43}$ |
-| 2-complex | `hep-th/0504016v2` Eq. (4.16) (with typo $y^1\bar{\omega}^5 \to y^1\omega^5$) | 4 | 4 | $h_{11}, h_{21}, h_{33}, h_{43}, h_{55}, h_{56}, h_{65}, h_{66}$ |
-| 3-complex | `hep-th/0504016v2` Eq. (4.26) | 8 | 8 | $h_{33}, h_{43}, h_{56}, h_{66}$ |
-| 3-complex (all kept) | `hep-th/0504016v2` Eq. (4.38) | 12 | 12 | none |
+| Model | Reference | Status | Surviving / 12 | Surviving / 36 | Projected |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| Model 1 | `hep-th/9208023v1` Table 1; `hep-th/0504016v2` Table (2.13) & Sec. 4 after Eq. (4.31) | known (re-verified) | **0** | **0** | all 12 |
+| Symmetric | `hep-th/0504016v2` Eq. (2.12) | re-verified | 12 | 12 | none |
+| 1-complex | `hep-th/0504016v2` Eq. (4.10) | re-verified | 8 | 8 | $h_{12}, h_{22}, h_{33}, h_{43}$ |
+| 2-complex | `hep-th/0504016v2` Eq. (4.16) (with typo $y^1\bar{\omega}^5 \to y^1\omega^5$) | re-verified + typo note | 4 | 4 | $h_{11}, h_{21}, h_{33}, h_{43}, h_{55}, h_{56}, h_{65}, h_{66}$ |
+| 3-complex | `hep-th/0504016v2` Eq. (4.26) | re-verified | 8 | 8 | $h_{33}, h_{43}, h_{56}, h_{66}$ |
+| 3-complex (all kept) | `hep-th/0504016v2` Eq. (4.38) | re-verified | 12 | 12 | none |
 
-Thus Model 1 already freezes **all** untwisted geometric $(T_k, U_k)$ moduli at the free-fermionic point — yet still leaves unfixed the dilaton $S$, the `10` (aligned) / `11` (full $SU(3)_H$) complex $F$-/$D$-flat singlet moduli, $(\xi_1, \xi_2)$, and the worldsheet correlator coefficients. Bosonization non-uniqueness (`arXiv:2306.16443v2`) further produces `213`, `11273`, and `85735` inequivalent T-fold realizations for the 6D Table III model, split $\xi_1,\xi_2$, and NAHE set respectively.
+(We also note a minor print typo in `hep-th/0504016v2` Eq. (4.27), which writes $y^1\omega^6, \bar{y}^1\bar{\omega}^6$ while the sentence immediately following writes $y^1\omega^5$, matching Table (2.13).) Re-verifying Faraggi's known projection confirms that Model 1 already freezes **all** untwisted geometric $(T_k, U_k)$ moduli at the free-fermionic point — yet still leaves unfixed the dilaton $S$, the `10` complex $F$-/$D$-flat singlet moduli (aligned and full $SU(3)_H$ slices alike, including $\xi_1, \xi_2$), and the worldsheet correlator coefficients. Bosonization non-uniqueness (`arXiv:2306.16443v2`) further produces `213`, `11273`, and `85735` inequivalent T-fold realizations for the 6D Table III model, split $\xi_1,\xi_2$, and NAHE set respectively.
 
 ---
 
@@ -190,8 +197,8 @@ Thus Model 1 already freezes **all** untwisted geometric $(T_k, U_k)$ moduli at 
 
 Compiled with `g++ -O2 -std=c++17 -Wall -Wextra -Wpedantic -Werror` and zero external libraries (`data/cpp_results.json`, `data/cpp_summary.csv`):
 
-- `T1`: `eq29_max_err = 1.110e-16`, `su3_max_err = 0`, Eq. (24) printed `D_A = -18`, repaired `D_A = -15`
-- `T2`: max relative residual vs 80-dps Arb = `3.660e-14` (`max_s_rel_err = 2.325e-16`)
+- `T1`: `eq29_max_err = 1.110e-16`, `su3_max_err = 0`, `combined_gauge_rank = 11`, `unbroken_generators = 5`, `quartic_d_err = 2.271e-17`, `moduli_full_su3h = 10`, Eq. (24) printed `D_A = -18`, repaired `D_A = -15`
+- `T2`: `su2h_eaten_doublets = 2`, `su2h_rem_flavours = 5`, `su2h_b0 = 1`, max relative residual vs 80-dps Arb = `3.660e-14` (`max_s_rel_err = 2.325e-16`)
 - `T3`: max relative residual vs 80-dps `mpmath` = `5.911e-16`
 - `T4`: max relative residual vs 80-dps `mpmath` = `7.589e-13`
 - `T5`: exact match `[0, 12, 8, 4, 8, 12]`

@@ -54,14 +54,28 @@
       8,
       18
     ],
+    "combined_gauge_matrix_shape": [
+      16,
+      24
+    ],
+    "combined_gauge_rank_u1_su3h": 11,
     "complex_moduli_aligned": 10,
-    "complex_moduli_full_su3h": 11,
+    "complex_moduli_full_su3h": 10,
+    "diagonal_H_in_U7_U8_span_on_vev": "H = diag(2,-1,-1) = -4 U_7 = (4/5) U_8",
     "f_term_jacobian_rank": 3,
+    "linearized_tangent_complex_dim_full": 12,
     "neutral_unconstrained_fields": [
       "xi1",
       "xi2"
     ],
+    "quartic_lifted_su2_doublet_d3_sq_plus_d8_sq": "3*eps**4",
     "radial_d_flat_aligned_incl_xi": 13,
+    "real_jacobian_ranks": {
+      "G_orbit": 11,
+      "JD": 11,
+      "JDF": 17,
+      "JF": 6
+    },
     "su3h_D_terms_exact": [
       "0",
       "0",
@@ -72,6 +86,7 @@
       "0",
       "0"
     ],
+    "su3h_parallelism_lambda_forced_zero": true,
     "unbroken_U1_formula": "U_H = 5 U_7 + U_8",
     "unbroken_U1_vector_U1p_to_U8": [
       0,
@@ -83,6 +98,8 @@
       5,
       1
     ],
+    "unbroken_gauge_generators_count": 5,
+    "unbroken_gauge_group_formula": "SU(2)_H x U(1)_H x U(1)'_H, with U_H = 5 U_7 + U_8 and U'_H = 4 U_7 + diag(2,-1,-1)",
     "vev_amp_Phi13_over_sqrt_c0": "0.1482386116968369661539",
     "vev_sq_over_c0_80dps": {
       "Phi13": "0.02197468599780560939779",

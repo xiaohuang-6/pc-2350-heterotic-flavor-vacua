@@ -2,6 +2,13 @@
   "t1": {
     "eq29_max_err": 1.1102230246251565e-16,
     "su3_max_err": 0,
+    "combined_gauge_rank": 11,
+    "unbroken_generators": 5,
+    "quartic_d_err": 2.2714035513571318e-17,
+    "su2h_eaten_doublets": 2,
+    "su2h_rem_flavours": 5,
+    "su2h_b0": 1,
+    "moduli_full_su3h": 10,
     "eq24_printed_DA": -18,
     "eq24_printed_D5p": -4,
     "eq24_repaired_DA": -15,

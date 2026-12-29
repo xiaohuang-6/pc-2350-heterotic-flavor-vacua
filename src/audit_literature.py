@@ -15,7 +15,8 @@ from fractions import Fraction
 from pathlib import Path
 
 if not __debug__:
-    raise SystemExit("ERROR: python3 -O / -OO is refused.")
+    print("ERROR: python3 -O / -OO is refused.", file=sys.stderr)
+    raise SystemExit(2)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -202,8 +203,8 @@ def main():
                     "Demonstrates top-mass sensitivity to DSW singlet VEVs, tan(beta), and g ~ 1/sqrt(2) at unification."),
         make_manual("MAN-08", "arXiv:hep-ph/9904301v1", "Secs. 2-4",
                     "Systematic F- and D-flat direction catalogue in minimal superstring standard models (extending Faraggi Model 1 methodology)."),
-        make_manual("MAN-09", "arXiv:hep-th/0504016v2", "Secs. 3-4",
-                    "Demonstrates worldsheet GSO projection of untwisted geometric moduli in asymmetric free-fermionic models (0/12 surviving in Model 1)."),
+        make_manual("MAN-09", "arXiv:hep-th/0504016v2", "Table (2.13) (p. 7) & Sec. 4, after Eq. (4.31) (p. 20)",
+                    "Already states that all untwisted geometrical moduli are projected out (T_k = U_k = 0, 0/12 surviving) in the model of Table (2.13), whose boundary conditions match Model 1; Theorem 5 re-verifies this known result across all 12 block-diagonal and 36 general Thirring moduli (noting minor typo y1 w6, yb1 wb6 in Eq. (4.27) vs y1 w5 in the following text and Table (2.13))."),
         make_manual("MAN-10", "arXiv:2306.16443v2; arXiv:2609.25213v1; arXiv:2402.01615v2", "Full texts / key tables",
                     "Modern bosonization T-fold webs (213, 11273, 85735 inequivalent realizations), Sep 2026 SO(12) order-two T-fold classification, and ML Yukawa normalization context."),
     ]

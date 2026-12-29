@@ -229,9 +229,9 @@
     {
       "id": "MAN-09",
       "kind": "manual_reading_only",
-      "location": "Secs. 3-4",
+      "location": "Table (2.13) (p. 7) & Sec. 4, after Eq. (4.31) (p. 20)",
       "source": "arXiv:hep-th/0504016v2",
-      "summary": "Demonstrates worldsheet GSO projection of untwisted geometric moduli in asymmetric free-fermionic models (0/12 surviving in Model 1)."
+      "summary": "Already states that all untwisted geometrical moduli are projected out (T_k = U_k = 0, 0/12 surviving) in the model of Table (2.13), whose boundary conditions match Model 1; Theorem 5 re-verifies this known result across all 12 block-diagonal and 36 general Thirring moduli (noting minor typo y1 w6, yb1 wb6 in Eq. (4.27) vs y1 w5 in the following text and Table (2.13))."
     },
     {
       "id": "MAN-10",

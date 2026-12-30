@@ -5,7 +5,7 @@ derivations for Theorems 1-5 on free-fermionic heterotic quark-flavor vacua.
 
 Models analyzed:
   - Faraggi Model 1 (Phys. Lett. B 278 (1992) 131; hep-th/9208023;
-    hep-ph/9301261; hep-ph/9306235; restated open in arXiv:2605.04800v2)
+    hep-ph/9301261; hep-ph/9306235; hep-ph/9405223; restated open in arXiv:2605.04800v2)
   - Modern heterotic line-bundle benchmark on X_6770/Z_2 (arXiv:2507.03076v1)
   - Asymmetric moduli projection benchmarks (hep-th/0504016v2; arXiv:2306.16443v2)
 
@@ -183,11 +183,11 @@ def prove_theorem_1():
         "Eq18a_d2Q1h45Phi45V1bV2": ["d2", "Q1", "h45", "Phi45", "V1b", "V2"],
         "Eq18b_d1Q2h45Phi45V1V2b": ["d1", "Q2", "h45", "Phi45", "V1", "V2b"],
         "Eq20a_d3Q1h45Phi45Phi1pPhi3mbT1T3b": ["d3", "Q1", "h45", "Phi45", "Phi1p", "Phi3mb", "T1", "T3b"],
-        "Eq30_12_printed_Phi45b": ["u3", "Q2", "h1b", "Phi45b", "Phi3pb", "V3", "V2b"],
-        "Eq30_12_repaired_Phi45": ["u3", "Q2", "h1b", "Phi45", "Phi3pb", "V3", "V2b"],
-        "Eq30_21_repaired_Phi45": ["u2", "Q3", "h1b", "Phi45", "Phi2pb", "V3", "V2b"],
-        "Eq30_23_repaired_Phi45": ["u2", "Q1", "h1b", "Phi45", "Phi2pb", "V1", "V2b"],
-        "Eq30_32_repaired_Phi45": ["u1", "Q2", "h1b", "Phi45", "Phi1pb", "V1", "V2b"],
+        "Eq30_12_printed_Phi45": ["u3", "Q2", "h1b", "Phi45", "Phi3pb", "V3", "V2b"],
+        "Eq30_21_printed_Phi45": ["u2", "Q3", "h1b", "Phi45", "Phi2pb", "V3", "V2b"],
+        "Eq30_23_printed_Phi45": ["u2", "Q1", "h1b", "Phi45", "Phi2pb", "V1", "V2b"],
+        "Eq30_32_printed_Phi45": ["u1", "Q2", "h1b", "Phi45", "Phi1pb", "V1", "V2b"],
+        "Eq30_12_hypothetical_Phi45b_noninv": ["u3", "Q2", "h1b", "Phi45b", "Phi3pb", "V3", "V2b"],
     }
     op_audit = {}
     for name, fs in ops.items():
@@ -196,9 +196,10 @@ def prove_theorem_1():
             "charge_sum": [str(x) for x in s],
             "invariant": all(x == 0 for x in s),
         }
-    # Assert expected invariants strictly (only Eq30_12_printed_Phi45b fails; W3_h3bh45Phi45_repaired_bar uses h45 Q_L=-1)
+    # Assert expected invariants strictly: ALL printed Eq. (30) entries use unbarred Phi45 and are gauge-invariant.
+    # (Revision 2 withdrew the earlier text-extraction misprint claim for Eq. (30) / arXiv:2605.04800 Eq. (2).)
     for name, rec in op_audit.items():
-        if name == "Eq30_12_printed_Phi45b":
+        if name == "Eq30_12_hypothetical_Phi45b_noninv":
             assert not rec["invariant"]
             assert rec["charge_sum"] == ["0", "0", "1", "1", "2", "0", "0", "0", "0", "0"]
         elif name == "W3_h3bh45Phi45_repaired_bar":
@@ -484,6 +485,11 @@ def prove_theorem_1():
             "H22_repaired_QC_QL_QY": [str(H22_repaired_Q[0]), str(H22_repaired_Q[1]), str(qY_H22_repaired)],
         },
         "operator_gauge_audit": op_audit,
+        "eq30_phi45_misprint_claim_status": "withdrawn_printed_unbarred_Phi45",
+        "eq30_phi45_misprint_withdrawal_note": (
+            "Visual PDF inspection of hep-ph/9306235v1 p. 17 Eq. (30) and arXiv:2605.04800v2 p. 6 Eq. (2) "
+            "confirms both print unbarred Phi_45 in all four off-diagonal entries of M_u; earlier misprint claim withdrawn."
+        ),
         "cabibbo_eq24": {
             "printed_D_terms": {k: str(v) for k, v in d24_printed.items()},
             "repaired_D_terms": {k: str(v) for k, v in d24_repaired.items()},
@@ -493,6 +499,10 @@ def prove_theorem_1():
             "repaired_Phi1p_sq_over_t": "4/3",
             "printed_F15c_excess": str(simplify(f15c_excess_printed)),
             "repaired_F15a_closure_t_min": str(t_crit),
+            "source_page_note": (
+                "hep-ph/9306235v1 p. 15 prints 1/(2*alpha') in Eq. (24a) and Phi_1^+ in Eq. (24c); "
+                "hep-ph/9301261v1 p. 11 prints 1/sqrt(2*alpha') in Eqs. (15a),(15d) and puts Phi_1^+ in Eq. (15b)."
+            ),
         },
         "ckm_eq29": {
             "D_terms_exact": {k: str(simplify(v)) for k, v in d29.items()},
@@ -614,7 +624,7 @@ def prove_theorem_2():
         {"name": "SU(5)_H_full_massless", "Nc": 5, "Nf": 4,
          "availability_on_eq28_vacuum": "above_xi1_threshold_only"},
         {"name": "SU(5)_H_after_xi1_mass", "Nc": 5, "Nf": 3,
-         "availability_on_eq28_vacuum": "available_unbroken_ADS"},
+         "availability_on_eq28_vacuum": "available_unbroken_ADS_prior_result_hep-ph_9405223"},
         {"name": "SU(5)_H_pure_SYM", "Nc": 5, "Nf": 0,
          "availability_on_eq28_vacuum": "conditional_requires_decoupling_T1_T2_T3"},
         {"name": "SU(3)_H_full_massless", "Nc": 3, "Nf": 7,
@@ -803,12 +813,32 @@ def prove_theorem_2():
             "ratio_m12_to_m1": arb_str(lam5_low_m12 / lam5_low_m1, 16),
         },
         "available_condensate_summary_eq28": {
-            "automatic_with_W3_only": ["SU(5)_H (Nf=3, b0=12, ADS regime)"],
+            "automatic_with_W3_only": ["SU(5)_H (Nf=3, b0=12, ADS regime; b = n5/2 - 15 with n5=6 already in hep-ph/9405223v1 Secs. 3-4)"],
             "not_automatic_SU2_H_status": "10 doublets = 5 flavours, b0=1 (asymptotically free, Seiberg conformal window 3<Nf<6, no ADS condensate without further decoupling)",
             "racetrack_12_6_status": "conditional_only (SU(5)_H available; pure SU(2)_H b0=6 requires decoupling all 5 remaining SU(2)_H flavours)",
-            "racetrack_15_9_status": "unavailable (SU(3)_H is broken to SU(2)_H by V1, V2b, V3)",
+            "racetrack_15_9_status": "unavailable (SU(3)_H is broken to SU(2)_H by V1, V2b, V3; two-group stabilization ruled out already in hep-ph/9405223v1 Sec. 5)",
             "racetrack_12_11_and_15_14_status": "auxiliary_only (single SU(5)_H factor cannot condense with two different b0 simultaneously)",
             "racetrack_21_15_status": "different_model (SU(7)_H x SU(5)_H comparison from hep-ph/9301261)",
+        },
+        "prior_literature_hep_ph_9405223": {
+            "citation": "A. E. Faraggi and E. Halyo, Int. J. Mod. Phys. A 11 (1996) 2357 (hep-ph/9405223v1, doi:10.1142/S0217751X96001188)",
+            "novelty_status_of_broken_su3_su5_n5_6_and_no_two_group": "known_result_cited",
+            "known_end_of_sec3_p14": (
+                "On their quark-mixing flat direction (Eq. (13), {V2b, V3, ...}), hidden SU(3) is broken by the quark-mixing VEVs "
+                "and plays no role in SUSY breaking, while H19, H20 obtain Planck-scale masses (printed there as H19 H20 xi_2, "
+                "vs (1/2) xi_1 H19 H20 in hep-th/9208023v1 Eq. (5)), leaving SU(5) with 3 pairs of 5 + 5bar."
+            ),
+            "known_sec4_eq18_p16": "b = n5/2 - 15 with n5 = 6 (b = -12, i.e., b0 = 12), giving Lambda_5 ~ 10^12-10^14 GeV for alpha_0 = 1/25 - 1/20.",
+            "known_sec5_p25": (
+                "Because hidden SU(3) is broken by the quark-mixing VEVs, dilaton stabilization by two (or more) non-Abelian hidden gauge groups "
+                "cannot be applied (noting breaking SU(5) to SU(3)xSU(2)xU(1) or SU(4)xU(1) as a possible alternative)."
+            ),
+            "what_theorem_2_adds": [
+                "Residual unbroken SU(2)_H matter count on Eq. (28): 10 light doublets = 5 flavours after N=1 super-Higgs removes 2 eaten doublets (exact 4x24 mixing matrix rank 4 in SymPy and C++17), giving b0 = 1 (asymptotically free in Seiberg conformal window 3 < Nf < 6, magnetic dual SU(3), no ADS condensate) and threshold-matched Lambda_{SU(2)_H}/M.",
+                "Exact SymPy single-condensate runaway no-go V'(s) = -d^2 (2as+1)(4a^2s^2+1) exp(-2as)/(2s^2) < 0 (discriminant -16) and constant-W0 AdS tuning ratios at alpha_U = 1/24.",
+                "Certified 80-dps Arb two-condensate racetrack hierarchy ratios c2/c1 (1.19e16 conditional (12,6), 3.26e8 unbroken (15,9), auxiliary (12,11)/(15,14), SU(7) (21,15)) and strong-coupling proof at c2/c1 = 1 (alpha_U in [2.14, 4.62]).",
+                "Exact (xi_1, xi_2) threshold coupling exponents (d ln W_ADS / d ln xi_1 = 1/2 for Nf=3, 1/5 for pure SU(5)_H) and AUD-07 check of hep-ph/9301261v1 Eq. (13).",
+            ],
         },
         "su7_condensate_audit": {
             "alpha_1_17_Nf8_lam_sq": arb_str(su7_nf8_alpha17, 14),
@@ -844,7 +874,7 @@ def build_faraggi_ckm_matrices(alpha_u, xi1_m, xi2_m, phase_ab=0.0, phase_gb=0.0
     Mu = mp.matrix([
         [0, V3 * V2b * Phi45 * Phi3pb, 0],
         [V3 * V2b * Phi45 * Phi2pb, mu22, V1 * V2b * Phi45 * Phi2pb],
-        [0, V1 * V2b * Phi45 * Phi1p, mp.mpf(1)],
+        [0, V1 * V2b * Phi45 * Phi1pb, mp.mpf(1)],
     ])
     Md = mp.matrix([
         [0, V3 * V2b * Phi45, 0],
@@ -952,6 +982,7 @@ def prove_theorem_3():
 
     return {
         "theorem": "T3",
+        "mu32_field": "Phi1pb",
         "alpha_U_scan": scan,
         "ref_alpha_1_24": {
             "V_abs": [[mp.nstr(r0["V_abs"][i][j], 16) for j in range(3)] for i in range(3)],
@@ -1199,7 +1230,7 @@ def prove_theorem_5():
             "id": "Model1_hep92_Table1",
             "ref": "hep-th/9208023 Table 1; identical boundary conditions to hep-th/0504016v2 Table (2.13)",
             "novelty_status": "known_result_reverified",
-            "prior_source": "A. E. Faraggi, hep-th/0504016v2, Section 4 (immediately after Eq. (4.31), p. 20), for the model of Table (2.13); Eq. (4.27) has minor print typo y1 w6, yb1 wb6 while following text gives y1 w5 matching Table (2.13).",
+            "prior_source": "A. E. Faraggi, hep-th/0504016v2, Section 4 (immediately after Eq. (4.31), p. 20), for the model of Table (2.13) (p. 8); Eq. (4.27) has minor print typos y1 w6, yb1 wb6 (following text gives y1 w5 matching Table (2.13)) and w5 wb5 (vs w6 wb6).",
             "expected_surviving": 0,
             "cols": [["y3", "y6"], ["y4", "yb4"], ["y5", "yb5"], ["yb3", "yb6"],
                      ["y1", "w5"], ["y2", "yb2"], ["w6", "wb6"], ["yb1", "wb5"],
@@ -1232,7 +1263,7 @@ def prove_theorem_5():
         },
         {
             "id": "TwoComplex_eq416",
-            "ref": "hep-th/0504016v2 eq. (4.16) (bar typo y1 wb5, yb1 w5 -> y1 w5, yb1 wb5)",
+            "ref": "hep-th/0504016v2 eq. (4.16) (p. 17: prints y1 wb5 and yb1 wb5; col 5 bar typo y1 wb5 -> y1 w5; eq. (4.18) prints h_22 for h_21)",
             "expected_surviving": 4,
             "cols": [["y3", "y6"], ["y4", "yb4"], ["y5", "yb5"], ["yb3", "yb6"],
                      ["y1", "w5"], ["y2", "yb2"], ["w6", "wb6"], ["yb1", "wb5"],

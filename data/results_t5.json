@@ -6,7 +6,7 @@
       "n_surviving_12": 0,
       "n_surviving_36_full": 0,
       "novelty_status": "known_result_reverified",
-      "prior_source": "A. E. Faraggi, hep-th/0504016v2, Section 4 (immediately after Eq. (4.31), p. 20), for the model of Table (2.13); Eq. (4.27) has minor print typo y1 w6, yb1 wb6 while following text gives y1 w5 matching Table (2.13).",
+      "prior_source": "A. E. Faraggi, hep-th/0504016v2, Section 4 (immediately after Eq. (4.31), p. 20), for the model of Table (2.13) (p. 8); Eq. (4.27) has minor print typos y1 w6, yb1 wb6 (following text gives y1 w5 matching Table (2.13)) and w5 wb5 (vs w6 wb6).",
       "projected": [
         "h_11",
         "h_12",
@@ -84,7 +84,7 @@
         "h_65",
         "h_66"
       ],
-      "ref": "hep-th/0504016v2 eq. (4.16) (bar typo y1 wb5, yb1 w5 -> y1 w5, yb1 wb5)",
+      "ref": "hep-th/0504016v2 eq. (4.16) (p. 17: prints y1 wb5 and yb1 wb5; col 5 bar typo y1 wb5 -> y1 w5; eq. (4.18) prints h_22 for h_21)",
       "surviving": [
         "h_12",
         "h_22",

@@ -6,7 +6,7 @@ Refuses python3 -O / -OO, validates manifest.json SHA-256 digests, re-derives
 core SymPy / 80-dps python-flint Arb / 80-dps mpmath theorems, verifies
 machine-epsilon agreement against zero-dependency ISO C++17 outputs, checks
 audit_report.json for zero hardcoded booleans and exact dynamic statuses,
-checks hygiene (PYC_COUNT=0, LEAK_HITS=0), and executes 36 adversarial/regression tamper tests.
+checks hygiene (PYC_COUNT=0, LEAK_HITS=0), and executes 40 adversarial/regression tamper tests.
 
 License: Apache-2.0
 """
@@ -221,8 +221,9 @@ def validate_dir(base: Path, refs: dict, check_manifest: bool = True, check_hygi
     assert t1["ckm_eq29"]["quartic_lifted_su2_doublet_d3_sq_plus_d8_sq"] == "3*eps**4"
     assert t1["ckm_eq29"]["complex_moduli_aligned"] == 10
     assert t1["ckm_eq29"]["complex_moduli_full_su3h"] == 10
-    assert t1["operator_gauge_audit"]["Eq30_12_printed_Phi45b"]["invariant"] is False
-    assert t1["operator_gauge_audit"]["Eq30_12_repaired_Phi45"]["invariant"] is True
+    assert t1["operator_gauge_audit"]["Eq30_12_printed_Phi45"]["invariant"] is True
+    assert t1["operator_gauge_audit"]["Eq30_12_hypothetical_Phi45b_noninv"]["invariant"] is False
+    assert t1["eq30_phi45_misprint_claim_status"] == "withdrawn_printed_unbarred_Phi45"
 
     # T2 checks
     assert t2["hidden_sectors"][0]["b0"] == 11
@@ -239,6 +240,8 @@ def validate_dir(base: Path, refs: dict, check_manifest: bool = True, check_hygi
     assert t2["xi_threshold_coupling"]["SU2_H_b0"] == 1
     assert "available_condensate_summary_eq28" in t2
     assert all("availability_on_eq28_vacuum" in m for m in t2["racetrack_models"])
+    assert "9405223" in t2["prior_literature_hep_ph_9405223"]["citation"]
+    assert t2["prior_literature_hep_ph_9405223"]["novelty_status_of_broken_su3_su5_n5_6_and_no_two_group"] == "known_result_cited"
     assert t2["single_condensate_nogo"]["quadratic_factor_discriminant"] == -16
     assert t2["single_condensate_nogo"]["strictly_negative_for_all_positive_s_a"] is True
     assert t2["xi_threshold_coupling"]["SU5_H_Nf3_ADS_dlnW_dlnxi1"] == "1/2"
@@ -262,6 +265,7 @@ def validate_dir(base: Path, refs: dict, check_manifest: bool = True, check_hygi
     assert max_t2_cpp_rel < 1e-12, f"T2 C++17 residual too large: {max_t2_cpp_rel}"
 
     # T3 checks
+    assert t3["mu32_field"] == "Phi1pb"
     a24 = t3["alpha_U_scan"][2]
     assert abs(float(a24["V_us"]) - refs["t3_r0"]["V_us"]) < 1e-12
     assert abs(float(a24["V_cb"]) - refs["t3_r0"]["V_cb"]) < 1e-12
@@ -332,7 +336,9 @@ def validate_dir(base: Path, refs: dict, check_manifest: bool = True, check_hygi
     calc_items = aud["checked_by_calculation"]
     manual_items = aud["manual_reading_only"]
     assert len(calc_items) == 12
-    assert len(manual_items) == 10
+    assert len(manual_items) == 11
+    aud05 = next(x for x in calc_items if x["id"] == "AUD-05")
+    assert aud05["status"] == "WITHIN_TOLERANCE" and aud05["abs_diff"] == 0.0
     recomputed_flagged = 0
     for it in calc_items:
         p = float(it["printed_value"])
@@ -397,7 +403,7 @@ def run_tamper_tests(refs: dict):
         ("T05_t1_rank_Q", "data/results_t1.json", lambda d: d["ckm_eq29"].__setitem__("charge_matrix_rank", 8), False),
         ("T06_t1_unbroken_U", "data/results_t1.json", lambda d: d["ckm_eq29"]["unbroken_U1_vector_U1p_to_U8"].__setitem__(6, 4), False),
         ("T07_t1_moduli_count", "data/results_t1.json", lambda d: d["ckm_eq29"].__setitem__("complex_moduli_aligned", 9), False),
-        ("T08_t1_eq30_phi45b", "data/results_t1.json", lambda d: d["operator_gauge_audit"]["Eq30_12_printed_Phi45b"].__setitem__("invariant", True), False),
+        ("T08_t1_eq30_printed_phi45", "data/results_t1.json", lambda d: d["operator_gauge_audit"]["Eq30_12_printed_Phi45"].__setitem__("invariant", False), False),
         ("T09_t2_su5_b0", "data/results_t2.json", lambda d: d["hidden_sectors"][0].__setitem__("b0", 12), False),
         ("T10_t2_nogo_disc", "data/results_t2.json", lambda d: d["single_condensate_nogo"].__setitem__("quadratic_factor_discriminant", 16), False),
         ("T11_t2_rt_ln_r", "data/results_t2.json", lambda d: d["racetrack_models"][0].__setitem__("ln_c2_over_c1_required", str(float(d["racetrack_models"][0]["ln_c2_over_c1_required"]) + 1e-6)), False),
@@ -414,7 +420,7 @@ def run_tamper_tests(refs: dict):
         ("T22_t5_m1_surv", "data/results_t5.json", lambda d: d["models"][0].__setitem__("n_surviving_12", 1), False),
         ("T23_t5_eq416_surv", "data/results_t5.json", lambda d: d["models"][3].__setitem__("n_surviving_12", 5), False),
         ("T24_audit_bool_key", "data/audit_report.json", lambda d: d["checked_by_calculation"][0].__setitem__("verified", True), False),
-        ("T25_audit_status_flip", "data/audit_report.json", lambda d: d["checked_by_calculation"][4].__setitem__("status", "WITHIN_TOLERANCE"), False),
+        ("T25_audit_status_flip", "data/audit_report.json", lambda d: d["checked_by_calculation"][5].__setitem__("status", "WITHIN_TOLERANCE"), False),
         ("T26_cpp_rt_s_star", "data/cpp_results.json", lambda d: d["t2"]["racetrack"][0].__setitem__("s_star", d["t2"]["racetrack"][0]["s_star"] + 1e-6), False),
         ("T27_csv_m1_mu", "data/cpp_summary.csv", None, False),
         ("T28_manifest_sha", "manifest.json", lambda d: d["files"].__setitem__("data/results_t1.json", "0" * 64), True),
@@ -426,6 +432,10 @@ def run_tamper_tests(refs: dict):
         ("T34_t5_novelty_status", "data/results_t5.json", lambda d: d["models"][0].__setitem__("novelty_status", "new_result"), False),
         ("T35_cpp_gauge_rank_12", "data/cpp_results.json", lambda d: d["t1"].__setitem__("combined_gauge_rank", 12), False),
         ("T36_cpp_su2h_b0_0", "data/cpp_results.json", lambda d: d["t1"].__setitem__("su2h_b0", 0), False),
+        ("T37_t1_eq30_misprint_reasserted", "data/results_t1.json", lambda d: d.__setitem__("eq30_phi45_misprint_claim_status", "misprint_confirmed"), False),
+        ("T38_t2_faraggi9405_missing", "data/results_t2.json", lambda d: d["prior_literature_hep_ph_9405223"].__setitem__("novelty_status_of_broken_su3_su5_n5_6_and_no_two_group", "new_result"), False),
+        ("T39_t3_mu32_phi1p_bug", "data/results_t3.json", lambda d: d.__setitem__("mu32_field", "Phi1p"), False),
+        ("T40_audit_aud05_flagged", "data/audit_report.json", lambda d: d["checked_by_calculation"][4].__setitem__("status", "DISCREPANCY_FLAGGED"), False),
     ]
     rejected = 0
     with tempfile.TemporaryDirectory() as td:

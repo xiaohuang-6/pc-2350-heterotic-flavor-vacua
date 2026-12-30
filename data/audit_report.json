@@ -6,8 +6,8 @@
       "computed_value": 4.0,
       "id": "AUD-01",
       "kind": "checked_by_calculation",
-      "location": "Eq. (24a) / Eq. (15a)",
-      "note": "Printed |V2|^2=|V3b|^2=c0 gives D'_5=-4 and D'_1..4=+-1/2; unique repair is 2*c0.",
+      "location": "Eq. (24a) (p. 15) / Eq. (15a) (p. 11)",
+      "note": "Printed |V2|^2=|V3b|^2=c0 gives D'_5=-4 and D'_1..4=+-1/2; unique repair is 2*c0. Note hep-ph/9301261v1 p. 11 Eqs. (15a),(15d) also print 1/sqrt(2 alpha') instead of 1/(2 alpha') and place Phi_1^+ in Eq. (15b) rather than (24c).",
       "printed_value": 0.0,
       "rel_diff": 4.0,
       "source": "arXiv:hep-ph/9306235v1; arXiv:hep-ph/9301261v1",
@@ -20,7 +20,7 @@
       "computed_value": -18.0,
       "id": "AUD-02",
       "kind": "checked_by_calculation",
-      "location": "Eq. (24a) vs Eq. (9a)",
+      "location": "Eq. (24a) (p. 15) vs Eq. (9a)",
       "note": "Printed Eq. (24a) gives D_A = -18 c0 instead of -15 c0.",
       "printed_value": -15.0,
       "rel_diff": 0.2,
@@ -57,17 +57,17 @@
       "tolerance": "abs_tol=1e-12"
     },
     {
-      "abs_diff": 2.449489742783,
-      "claim": "Horizontal U(1)^6 charge norm of printed M_u(1,2) with barred Phi_45",
-      "computed_value": 2.44948974278318,
+      "abs_diff": 0.0,
+      "claim": "Horizontal U(1)^6 charge norm of printed M_u(1,2) with unbarred Phi_45 (prior misprint claim withdrawn)",
+      "computed_value": 0.0,
       "id": "AUD-05",
       "kind": "checked_by_calculation",
-      "location": "Eq. (30) and Eq. (2)",
-      "note": "Printed Phi_45_bar gives Q_1..Q_6=(0,0,1,1,2,0); unbarred Phi_45 gives exact 0.",
+      "location": "Eq. (30) (p. 17) and Eq. (2) (p. 6)",
+      "note": "WITHDRAWN (Revision 2): visual PDF inspection of hep-ph/9306235v1 v1 p. 17 Eq. (30) and arXiv:2605.04800v2 v2 p. 6 Eq. (2) confirms both print unbarred Phi_45 in all four off-diagonal entries of M_u (prior text extraction misread the bar); charge sum is identically 0.",
       "printed_value": 0.0,
-      "rel_diff": 2.449489742783,
+      "rel_diff": 0.0,
       "source": "arXiv:hep-ph/9306235v1; arXiv:2605.04800v2",
-      "status": "DISCREPANCY_FLAGGED",
+      "status": "WITHIN_TOLERANCE",
       "tolerance": "abs_tol=1e-12"
     },
     {
@@ -76,7 +76,7 @@
       "computed_value": -0.5,
       "id": "AUD-06",
       "kind": "checked_by_calculation",
-      "location": "Table 3, row H22 (p. 28)",
+      "location": "Table 3, row H22 (PDF p. 28, unnumbered)",
       "note": "Table 3 prints Q_C(H22)=-1/4 (Q_Y=-1/3) instead of Q_C=-3/4 (Q_Y=-1/2).",
       "printed_value": -0.333333333333333,
       "rel_diff": 0.5,
@@ -160,7 +160,7 @@
       "computed_value": 174.000377416,
       "id": "AUD-12",
       "kind": "checked_by_calculation",
-      "location": "Eq. (A2), p. 9 (Model 1)",
+      "location": "Eq. (A2), p. 8 (Model 1)",
       "note": "sqrt(48.930^2 + 166.979^2) = 174.0004 GeV; Model 2 gives 174.0000 GeV.",
       "printed_value": 174.0,
       "rel_diff": 2.169057471219e-06,
@@ -187,23 +187,23 @@
     {
       "id": "MAN-03",
       "kind": "manual_reading_only",
-      "location": "Abstract & Sec. IV (pp. 1, 7), Eq. (A3)-(A4)",
+      "location": "Abstract & Sec. IV (pp. 1, 6), Eq. (A3)-(A4) (p. 8)",
       "source": "arXiv:2507.03076v1",
       "summary": "Explicitly notes moduli stabilization and SUSY breaking are not addressed; also ascending diag(m_u,m_c,m_t) vs descending SVD yields |V_ud|=0.9991, |V_tb|=0.9703 (antidiagonal reversal P|V|P relative to PDG; labeling mismatch, not physics failure)."
     },
     {
       "id": "MAN-04",
       "kind": "manual_reading_only",
-      "location": "Table 2 (p. 27)",
+      "location": "Table 2 (PDF p. 27, unnumbered)",
       "source": "arXiv:hep-th/9208023v1",
       "summary": "Table 2 prints sector b_j+2*beta+(I) instead of b_j+2*gamma+(I); in Table 1 beta is integral (2*beta = 0 mod 2) while gamma is half-integral."
     },
     {
       "id": "MAN-05",
       "kind": "manual_reading_only",
-      "location": "Eq. (3a) (p. 6) vs Eq. (5), (24)",
-      "source": "arXiv:hep-th/9208023v1",
-      "summary": "Eq. (3a) prints h_45 with Q_L=+1 whereas W3, Eqs. (16)-(20), and Eq. (31) consistently use the conjugate relabeling Q_L(h_45)=-1."
+      "location": "Eq. (3a) (p. 5 / PDF p. 6) vs Eq. (5) (p. 6 / PDF p. 7); Eq. (6a) (p. 7 / PDF p. 8)",
+      "source": "arXiv:hep-th/9208023v1; arXiv:hep-ph/9306235v1",
+      "summary": "Eq. (3a) / Eq. (6a) print h_45 with Q_L=+1 whereas W3, Eqs. (16)-(20), and Eq. (31) consistently use the conjugate relabeling Q_L(h_45)=-1."
     },
     {
       "id": "MAN-06",
@@ -229,9 +229,9 @@
     {
       "id": "MAN-09",
       "kind": "manual_reading_only",
-      "location": "Table (2.13) (p. 7) & Sec. 4, after Eq. (4.31) (p. 20)",
+      "location": "Table (2.13) (p. 8) & Sec. 4, after Eq. (4.31) (p. 20)",
       "source": "arXiv:hep-th/0504016v2",
-      "summary": "Already states that all untwisted geometrical moduli are projected out (T_k = U_k = 0, 0/12 surviving) in the model of Table (2.13), whose boundary conditions match Model 1; Theorem 5 re-verifies this known result across all 12 block-diagonal and 36 general Thirring moduli (noting minor typo y1 w6, yb1 wb6 in Eq. (4.27) vs y1 w5 in the following text and Table (2.13))."
+      "summary": "Already states that all untwisted geometrical moduli are projected out (T_k = U_k = 0, 0/12 surviving) in the model of Table (2.13), whose boundary conditions match Model 1; Theorem 5 re-verifies this known result across all 12 block-diagonal and 36 general Thirring moduli (noting minor print typos in Eq. (4.16) p. 17: cols 5 and 8 both print wb5, y1 wb5 -> y1 w5; Eq. (4.18) p. 18: h_22 duplicated for h_21; Eq. (4.27) p. 20: y1 w6, yb1 wb6, w5 wb5 vs y1 w5, w6 wb6 in Table (2.13))."
     },
     {
       "id": "MAN-10",
@@ -239,15 +239,22 @@
       "location": "Full texts / key tables",
       "source": "arXiv:2306.16443v2; arXiv:2609.25213v1; arXiv:2402.01615v2",
       "summary": "Modern bosonization T-fold webs (213, 11273, 85735 inequivalent realizations), Sep 2026 SO(12) order-two T-fold classification, and ML Yukawa normalization context."
+    },
+    {
+      "id": "MAN-11",
+      "kind": "manual_reading_only",
+      "location": "Sec. 3 end (p. 14), Sec. 4 Eq. (18) (p. 16), Sec. 5 (p. 25)",
+      "source": "arXiv:hep-ph/9405223v1 (Int. J. Mod. Phys. A 11 (1996) 2357)",
+      "summary": "Already states for this model (on their Eq. (13) quark-mixing VEVs {V2b, V3, ...}) that hidden SU(3) is broken by the quark-mixing VEVs, SU(5) retains 3 pairs of 5+5bar after H19, H20 become massive (printed there as H19 H20 xi_2, vs (1/2) xi_1 H19 H20 in hep-th/9208023v1 Eq. (5)), b = n5/2 - 15 with n5 = 6 (b0 = 12), and two-group dilaton stabilization therefore does not apply (noting breaking SU(5) to SU(3)xSU(2)xU(1) or SU(4)xU(1) as a possible alternative). Theorem 2 cites these as known and adds the residual SU(2)_H count on Eq. (28) (10 doublets = 5 flavours, b0 = 1), exact single-condensate no-go, certified 80-dps racetrack ratios, and (xi_1, xi_2) threshold exponents."
     }
   ],
   "problem": "PC-2350",
   "summary": {
     "checked_by_calculation_count": 12,
     "eq36_abs_J_computed": 7.001693786271e-07,
-    "flagged_count": 9,
-    "manual_reading_only_count": 10,
+    "flagged_count": 8,
+    "manual_reading_only_count": 11,
     "model1_surviving_thirring_moduli": 0,
-    "within_tolerance_count": 3
+    "within_tolerance_count": 4
   }
 }

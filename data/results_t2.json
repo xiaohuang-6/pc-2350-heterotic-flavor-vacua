@@ -1,12 +1,12 @@
 {
   "available_condensate_summary_eq28": {
     "automatic_with_W3_only": [
-      "SU(5)_H (Nf=3, b0=12, ADS regime)"
+      "SU(5)_H (Nf=3, b0=12, ADS regime; b = n5/2 - 15 with n5=6 already in hep-ph/9405223v1 Secs. 3-4)"
     ],
     "not_automatic_SU2_H_status": "10 doublets = 5 flavours, b0=1 (asymptotically free, Seiberg conformal window 3<Nf<6, no ADS condensate without further decoupling)",
     "racetrack_12_11_and_15_14_status": "auxiliary_only (single SU(5)_H factor cannot condense with two different b0 simultaneously)",
     "racetrack_12_6_status": "conditional_only (SU(5)_H available; pure SU(2)_H b0=6 requires decoupling all 5 remaining SU(2)_H flavours)",
-    "racetrack_15_9_status": "unavailable (SU(3)_H is broken to SU(2)_H by V1, V2b, V3)",
+    "racetrack_15_9_status": "unavailable (SU(3)_H is broken to SU(2)_H by V1, V2b, V3; two-group stabilization ruled out already in hep-ph/9405223v1 Sec. 5)",
     "racetrack_21_15_status": "different_model (SU(7)_H x SU(5)_H comparison from hep-ph/9301261)"
   },
   "hidden_sectors": [
@@ -37,7 +37,7 @@
       "Nf": 3,
       "ads_superpotential_regime": true,
       "asymptotically_free": true,
-      "availability_on_eq28_vacuum": "available_unbroken_ADS",
+      "availability_on_eq28_vacuum": "available_unbroken_ADS_prior_result_hep-ph_9405223",
       "b0": 12,
       "in_seiberg_conformal_window": false,
       "name": "SU(5)_H_after_xi1_mass"
@@ -187,6 +187,19 @@
       "name": "SU(7)_H_pure_SYM"
     }
   ],
+  "prior_literature_hep_ph_9405223": {
+    "citation": "A. E. Faraggi and E. Halyo, Int. J. Mod. Phys. A 11 (1996) 2357 (hep-ph/9405223v1, doi:10.1142/S0217751X96001188)",
+    "known_end_of_sec3_p14": "On their quark-mixing flat direction (Eq. (13), {V2b, V3, ...}), hidden SU(3) is broken by the quark-mixing VEVs and plays no role in SUSY breaking, while H19, H20 obtain Planck-scale masses (printed there as H19 H20 xi_2, vs (1/2) xi_1 H19 H20 in hep-th/9208023v1 Eq. (5)), leaving SU(5) with 3 pairs of 5 + 5bar.",
+    "known_sec4_eq18_p16": "b = n5/2 - 15 with n5 = 6 (b = -12, i.e., b0 = 12), giving Lambda_5 ~ 10^12-10^14 GeV for alpha_0 = 1/25 - 1/20.",
+    "known_sec5_p25": "Because hidden SU(3) is broken by the quark-mixing VEVs, dilaton stabilization by two (or more) non-Abelian hidden gauge groups cannot be applied (noting breaking SU(5) to SU(3)xSU(2)xU(1) or SU(4)xU(1) as a possible alternative).",
+    "novelty_status_of_broken_su3_su5_n5_6_and_no_two_group": "known_result_cited",
+    "what_theorem_2_adds": [
+      "Residual unbroken SU(2)_H matter count on Eq. (28): 10 light doublets = 5 flavours after N=1 super-Higgs removes 2 eaten doublets (exact 4x24 mixing matrix rank 4 in SymPy and C++17), giving b0 = 1 (asymptotically free in Seiberg conformal window 3 < Nf < 6, magnetic dual SU(3), no ADS condensate) and threshold-matched Lambda_{SU(2)_H}/M.",
+      "Exact SymPy single-condensate runaway no-go V'(s) = -d^2 (2as+1)(4a^2s^2+1) exp(-2as)/(2s^2) < 0 (discriminant -16) and constant-W0 AdS tuning ratios at alpha_U = 1/24.",
+      "Certified 80-dps Arb two-condensate racetrack hierarchy ratios c2/c1 (1.19e16 conditional (12,6), 3.26e8 unbroken (15,9), auxiliary (12,11)/(15,14), SU(7) (21,15)) and strong-coupling proof at c2/c1 = 1 (alpha_U in [2.14, 4.62]).",
+      "Exact (xi_1, xi_2) threshold coupling exponents (d ln W_ADS / d ln xi_1 = 1/2 for Nf=3, 1/5 for pure SU(5)_H) and AUD-07 check of hep-ph/9301261v1 Eq. (13)."
+    ]
+  },
   "racetrack_models": [
     {
       "V_full_sugra_AdS_at_min": "-3.4854303051128e-34",

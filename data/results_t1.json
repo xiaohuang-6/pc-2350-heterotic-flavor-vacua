@@ -25,7 +25,8 @@
     },
     "repaired_F15a_closure_t_min": "9/4",
     "repaired_Phi1p_sq_over_t": "4/3",
-    "repaired_V2_V3b_sq_in_c0": "2"
+    "repaired_V2_V3b_sq_in_c0": "2",
+    "source_page_note": "hep-ph/9306235v1 p. 15 prints 1/(2*alpha') in Eq. (24a) and Phi_1^+ in Eq. (24c); hep-ph/9301261v1 p. 11 prints 1/sqrt(2*alpha') in Eqs. (15a),(15d) and puts Phi_1^+ in Eq. (15b)."
   },
   "ckm_eq29": {
     "D_terms_exact": {
@@ -115,6 +116,8 @@
   "dsw_fi_coeff_in_c0": 15,
   "dsw_ratio_symbolic_residual": "0",
   "dsw_sqrt_c0_over_M_exact": "alpha_U = g^2 / (4 pi) = 1 / (4 pi Re(S))",
+  "eq30_phi45_misprint_claim_status": "withdrawn_printed_unbarred_Phi45",
+  "eq30_phi45_misprint_withdrawal_note": "Visual PDF inspection of hep-ph/9306235v1 p. 17 Eq. (30) and arXiv:2605.04800v2 p. 6 Eq. (2) confirms both print unbarred Phi_45 in all four off-diagonal entries of M_u; earlier misprint claim withdrawn.",
   "operator_gauge_audit": {
     "Eq16a_d1Q1h45Phi1pxi2": {
       "charge_sum": [
@@ -311,7 +314,7 @@
       ],
       "invariant": true
     },
-    "Eq30_12_printed_Phi45b": {
+    "Eq30_12_hypothetical_Phi45b_noninv": {
       "charge_sum": [
         "0",
         "0",
@@ -326,7 +329,7 @@
       ],
       "invariant": false
     },
-    "Eq30_12_repaired_Phi45": {
+    "Eq30_12_printed_Phi45": {
       "charge_sum": [
         "0",
         "0",
@@ -341,7 +344,7 @@
       ],
       "invariant": true
     },
-    "Eq30_21_repaired_Phi45": {
+    "Eq30_21_printed_Phi45": {
       "charge_sum": [
         "0",
         "0",
@@ -356,7 +359,7 @@
       ],
       "invariant": true
     },
-    "Eq30_23_repaired_Phi45": {
+    "Eq30_23_printed_Phi45": {
       "charge_sum": [
         "0",
         "0",
@@ -371,7 +374,7 @@
       ],
       "invariant": true
     },
-    "Eq30_32_repaired_Phi45": {
+    "Eq30_32_printed_Phi45": {
       "charge_sum": [
         "0",
         "0",

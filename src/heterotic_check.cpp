@@ -315,7 +315,7 @@ static void eval_faraggi_ckm_cpp(double eps, double xi1, double xi2,
     Mu.a[1][0] = V3 * V2b * Phi45 * Phi2pb;
     Mu.a[1][1] = mu22;
     Mu.a[1][2] = V1 * V2b * Phi45 * Phi2pb;
-    Mu.a[2][1] = V1 * V2b * Phi45 * Phi1p;
+    Mu.a[2][1] = V1 * V2b * Phi45 * Phi1pb;
     Mu.a[2][2] = 1.0;
 
     Mat3 Md;

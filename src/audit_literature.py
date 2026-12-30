@@ -82,7 +82,7 @@ def main():
         abs(float(Fraction(v))) for k, v in t1["ckm_eq29"]["D_terms_exact"].items() if k != "UA"
     )
     eq29_da = float(Fraction(t1["ckm_eq29"]["D_terms_exact"]["UA"]))
-    eq30_charge_norm = math.sqrt(sum(float(Fraction(x)) ** 2 for x in t1["operator_gauge_audit"]["Eq30_12_printed_Phi45b"]["charge_sum"]))
+    eq30_charge_norm = math.sqrt(sum(float(Fraction(x)) ** 2 for x in t1["operator_gauge_audit"]["Eq30_12_printed_Phi45"]["charge_sum"]))
     h22_qy_printed = float(Fraction(t1["table3_H22_check"]["H22_printed_QC_QL_QY"][2]))
     h22_qy_expected = -float(Fraction(t1["table3_H22_check"]["H21_QC_QL_QY"][2]))
     su7_faraggi_64 = float(t2["su7_condensate_audit"]["faraggi_64pi_Nf8_lam_sq"])
@@ -100,14 +100,14 @@ def main():
     calc_checks = [
         make_calc(
             "AUD-01", "arXiv:hep-ph/9306235v1; arXiv:hep-ph/9301261v1",
-            "Eq. (24a) / Eq. (15a)",
+            "Eq. (24a) (p. 15) / Eq. (15a) (p. 11)",
             "Non-anomalous D'_1..D'_5, D_7, D_8 vanish for printed Cabibbo solution",
             printed=0.0, computed=eq24_max_d_err, abs_tol=1e-12,
-            note="Printed |V2|^2=|V3b|^2=c0 gives D'_5=-4 and D'_1..4=+-1/2; unique repair is 2*c0.",
+            note="Printed |V2|^2=|V3b|^2=c0 gives D'_5=-4 and D'_1..4=+-1/2; unique repair is 2*c0. Note hep-ph/9301261v1 p. 11 Eqs. (15a),(15d) also print 1/sqrt(2 alpha') instead of 1/(2 alpha') and place Phi_1^+ in Eq. (15b) rather than (24c).",
         ),
         make_calc(
             "AUD-02", "arXiv:hep-ph/9306235v1; arXiv:hep-ph/9301261v1",
-            "Eq. (24a) vs Eq. (9a)",
+            "Eq. (24a) (p. 15) vs Eq. (9a)",
             "Anomalous D_A equals -15 c0 (from -Tr(Q_A)/12) for printed Cabibbo solution",
             printed=-15.0, computed=eq24_da_printed, abs_tol=1e-12,
             note="Printed Eq. (24a) gives D_A = -18 c0 instead of -15 c0.",
@@ -128,14 +128,14 @@ def main():
         ),
         make_calc(
             "AUD-05", "arXiv:hep-ph/9306235v1; arXiv:2605.04800v2",
-            "Eq. (30) and Eq. (2)",
-            "Horizontal U(1)^6 charge norm of printed M_u(1,2) with barred Phi_45",
+            "Eq. (30) (p. 17) and Eq. (2) (p. 6)",
+            "Horizontal U(1)^6 charge norm of printed M_u(1,2) with unbarred Phi_45 (prior misprint claim withdrawn)",
             printed=0.0, computed=eq30_charge_norm, abs_tol=1e-12,
-            note="Printed Phi_45_bar gives Q_1..Q_6=(0,0,1,1,2,0); unbarred Phi_45 gives exact 0.",
+            note="WITHDRAWN (Revision 2): visual PDF inspection of hep-ph/9306235v1 v1 p. 17 Eq. (30) and arXiv:2605.04800v2 v2 p. 6 Eq. (2) confirms both print unbarred Phi_45 in all four off-diagonal entries of M_u (prior text extraction misread the bar); charge sum is identically 0.",
         ),
         make_calc(
             "AUD-06", "arXiv:hep-th/9208023v1",
-            "Table 3, row H22 (p. 28)",
+            "Table 3, row H22 (PDF p. 28, unnumbered)",
             "Hypercharge Q_Y of H22 equals -Q_Y(H21) = -1/2",
             printed=h22_qy_printed, computed=h22_qy_expected, abs_tol=1e-12,
             note="Table 3 prints Q_C(H22)=-1/4 (Q_Y=-1/3) instead of Q_C=-3/4 (Q_Y=-1/2).",
@@ -177,7 +177,7 @@ def main():
         ),
         make_calc(
             "AUD-12", "arXiv:2507.03076v1",
-            "Eq. (A2), p. 9 (Model 1)",
+            "Eq. (A2), p. 8 (Model 1)",
             "Electroweak Higgs VEV sqrt(<Hu>^2+<Hd>^2) (GeV)",
             printed=174.0, computed=m1_vew, rel_tol=1e-3,
             note="sqrt(48.930^2 + 166.979^2) = 174.0004 GeV; Model 2 gives 174.0000 GeV.",
@@ -190,23 +190,25 @@ def main():
                     "Explicitly states the string model does not determine the flat direction (scalar VEVs) and therefore does not predict the CKM matrix."),
         make_manual("MAN-02", "arXiv:2605.04800v2", "Sec. 3 (pp. 6-7), 15 May 2026",
                     "Reprints Faraggi-Halyo Eq. (30)/(31)/(34) as Eqs. (2)-(4) and explicitly restates that the dilaton VEV and flavour parameters remain undetermined."),
-        make_manual("MAN-03", "arXiv:2507.03076v1", "Abstract & Sec. IV (pp. 1, 7), Eq. (A3)-(A4)",
+        make_manual("MAN-03", "arXiv:2507.03076v1", "Abstract & Sec. IV (pp. 1, 6), Eq. (A3)-(A4) (p. 8)",
                     "Explicitly notes moduli stabilization and SUSY breaking are not addressed; also ascending diag(m_u,m_c,m_t) vs descending SVD yields |V_ud|="
                     f"{m1_vud_asc:.4f}, |V_tb|={m1_vtb_asc:.4f} (antidiagonal reversal P|V|P relative to PDG; labeling mismatch, not physics failure)."),
-        make_manual("MAN-04", "arXiv:hep-th/9208023v1", "Table 2 (p. 27)",
+        make_manual("MAN-04", "arXiv:hep-th/9208023v1", "Table 2 (PDF p. 27, unnumbered)",
                     "Table 2 prints sector b_j+2*beta+(I) instead of b_j+2*gamma+(I); in Table 1 beta is integral (2*beta = 0 mod 2) while gamma is half-integral."),
-        make_manual("MAN-05", "arXiv:hep-th/9208023v1", "Eq. (3a) (p. 6) vs Eq. (5), (24)",
-                    "Eq. (3a) prints h_45 with Q_L=+1 whereas W3, Eqs. (16)-(20), and Eq. (31) consistently use the conjugate relabeling Q_L(h_45)=-1."),
+        make_manual("MAN-05", "arXiv:hep-th/9208023v1; arXiv:hep-ph/9306235v1", "Eq. (3a) (p. 5 / PDF p. 6) vs Eq. (5) (p. 6 / PDF p. 7); Eq. (6a) (p. 7 / PDF p. 8)",
+                    "Eq. (3a) / Eq. (6a) print h_45 with Q_L=+1 whereas W3, Eqs. (16)-(20), and Eq. (31) consistently use the conjugate relabeling Q_L(h_45)=-1."),
         make_manual("MAN-06", "arXiv:hep-th/9208024v1", "Secs. 2-4",
                     "General construction rules for free-fermionic Z2xZ2 standard-like models with NAHE set and Z4 twist gamma."),
         make_manual("MAN-07", "arXiv:hep-ph/9601332v1", "Secs. 3-5",
                     "Demonstrates top-mass sensitivity to DSW singlet VEVs, tan(beta), and g ~ 1/sqrt(2) at unification."),
         make_manual("MAN-08", "arXiv:hep-ph/9904301v1", "Secs. 2-4",
                     "Systematic F- and D-flat direction catalogue in minimal superstring standard models (extending Faraggi Model 1 methodology)."),
-        make_manual("MAN-09", "arXiv:hep-th/0504016v2", "Table (2.13) (p. 7) & Sec. 4, after Eq. (4.31) (p. 20)",
-                    "Already states that all untwisted geometrical moduli are projected out (T_k = U_k = 0, 0/12 surviving) in the model of Table (2.13), whose boundary conditions match Model 1; Theorem 5 re-verifies this known result across all 12 block-diagonal and 36 general Thirring moduli (noting minor typo y1 w6, yb1 wb6 in Eq. (4.27) vs y1 w5 in the following text and Table (2.13))."),
+        make_manual("MAN-09", "arXiv:hep-th/0504016v2", "Table (2.13) (p. 8) & Sec. 4, after Eq. (4.31) (p. 20)",
+                    "Already states that all untwisted geometrical moduli are projected out (T_k = U_k = 0, 0/12 surviving) in the model of Table (2.13), whose boundary conditions match Model 1; Theorem 5 re-verifies this known result across all 12 block-diagonal and 36 general Thirring moduli (noting minor print typos in Eq. (4.16) p. 17: cols 5 and 8 both print wb5, y1 wb5 -> y1 w5; Eq. (4.18) p. 18: h_22 duplicated for h_21; Eq. (4.27) p. 20: y1 w6, yb1 wb6, w5 wb5 vs y1 w5, w6 wb6 in Table (2.13))."),
         make_manual("MAN-10", "arXiv:2306.16443v2; arXiv:2609.25213v1; arXiv:2402.01615v2", "Full texts / key tables",
                     "Modern bosonization T-fold webs (213, 11273, 85735 inequivalent realizations), Sep 2026 SO(12) order-two T-fold classification, and ML Yukawa normalization context."),
+        make_manual("MAN-11", "arXiv:hep-ph/9405223v1 (Int. J. Mod. Phys. A 11 (1996) 2357)", "Sec. 3 end (p. 14), Sec. 4 Eq. (18) (p. 16), Sec. 5 (p. 25)",
+                    "Already states for this model (on their Eq. (13) quark-mixing VEVs {V2b, V3, ...}) that hidden SU(3) is broken by the quark-mixing VEVs, SU(5) retains 3 pairs of 5+5bar after H19, H20 become massive (printed there as H19 H20 xi_2, vs (1/2) xi_1 H19 H20 in hep-th/9208023v1 Eq. (5)), b = n5/2 - 15 with n5 = 6 (b0 = 12), and two-group dilaton stabilization therefore does not apply (noting breaking SU(5) to SU(3)xSU(2)xU(1) or SU(4)xU(1) as a possible alternative). Theorem 2 cites these as known and adds the residual SU(2)_H count on Eq. (28) (10 doublets = 5 flavours, b0 = 1), exact single-condensate no-go, certified 80-dps racetrack ratios, and (xi_1, xi_2) threshold exponents."),
     ]
 
     n_flagged = sum(1 for x in calc_checks if x["status"] == "DISCREPANCY_FLAGGED")
